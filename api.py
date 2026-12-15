@@ -13,9 +13,10 @@
 import sys
 import os
 import hmac
+import time
 from typing import Dict, Any, List, Optional, Union
-from fastapi import FastAPI, HTTPException, Body, Depends, Header
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi import FastAPI, HTTPException, Body, Depends, Header, Cookie, Request
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -27,7 +28,7 @@ from pipeline import AutonomousMedicalBillingPipeline
 from compliance.knowledge_base import MedicalCodingAssistant
 from compliance.code_search import search_clinical_codes
 from transmission.office_ally_companion import OfficeAllyCompanionValidator
-from security.auth import require_api_key
+from security.auth import require_api_key, sign_sso_token, verify_sso_token, SSO_COOKIE_NAME
 from security.audit_log import audit_event
 
 app = FastAPI(
@@ -138,15 +139,43 @@ def root():
 def health_check():
     return {"status": "HEALTHY"}
 
+@app.get("/sso")
+def aims_sso_handoff(request: Request, token: Optional[str] = None):
+    """Short-lived HMAC handoff from AIMS EHR -> HttpOnly session cookie -> clean /portal redirect."""
+    claims = verify_sso_token(token)
+    if not claims:
+        raise HTTPException(status_code=401, detail="Invalid or expired AIMS SSO token.")
+    session_token = sign_sso_token({
+        "sub": str(claims.get("sub", "aims")),
+        "actor": str(claims.get("actor", "aims-clinician")),
+        "exp": int(time.time()) + 8 * 3600,
+    })
+    root = (request.scope.get("root_path") or os.getenv("ROOT_PATH", "") or "").rstrip("/")
+    target = f"{root}/portal" if root else "/portal"
+    resp = RedirectResponse(url=target, status_code=302)
+    resp.set_cookie(
+        key=SSO_COOKIE_NAME,
+        value=session_token,
+        max_age=8 * 3600,
+        httponly=True,
+        samesite="lax",
+        secure=(request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"),
+        path=root or "/",
+    )
+    audit_event("sso:" + str(claims.get("sub", "aims"))[:12], "SSO_LOGIN", "/sso", "OK")
+    return resp
+
+
 @app.get("/portal", response_class=HTMLResponse)
 @app.get("/dashboard", response_class=HTMLResponse)
 def biller_portal(
     x_api_key: Optional[str] = Header(default=None),
-    api_key: Optional[str] = None
+    api_key: Optional[str] = None,
+    billing_sso: Optional[str] = Cookie(default=None, alias=SSO_COOKIE_NAME),
 ):
     """Interactive visual portal for medical billers to review encounters,
     manage the HITL queue, and view the claims ledger.
-    Requires authentication via X-API-Key header or ?api_key= query parameter."""
+    Requires authentication via X-API-Key header, ?api_key= query parameter, or AIMS SSO cookie."""
     provided_key = x_api_key or api_key
     # Check configured keys fail-closed
     keys = [k.strip() for k in (os.getenv("API_KEYS", "") or os.getenv("API_KEY", "")).split(",") if k.strip()]
@@ -155,7 +184,9 @@ def biller_portal(
             status_code=503,
             detail="API authentication is not configured. Service is fail-closed."
         )
-    if not provided_key or not any(hmac.compare_digest(provided_key, k) for k in keys):
+    valid_key = bool(provided_key and any(hmac.compare_digest(provided_key, k) for k in keys))
+    valid_sso = bool(verify_sso_token(billing_sso))
+    if not valid_key and not valid_sso:
         # Return simple login / unauthorized screen prompting for key
         return HTMLResponse(
             status_code=401,
@@ -182,8 +213,11 @@ button{width:100%;padding:10px;background:#4f46e5;color:#fff;border:none;border-
     with open(template_path, "r", encoding="utf-8") as f:
         html = f.read()
     # If authenticated via query param or header, inject key into input securely on load
-    if provided_key:
+    if valid_key and provided_key:
         html = html.replace('id="apiKeyInput" type="password" value=""', f'id="apiKeyInput" type="password" value="{provided_key}"')
+    elif valid_sso:
+        # Authenticated via HttpOnly SSO cookie: hide manual API key prompt so portal calls use cookie automatically
+        html = html.replace('placeholder="Enter API Key..."', 'placeholder="Signed in via AIMS SSO"')
     return html
 
 
@@ -419,6 +453,18 @@ def poll_acks(actor: str = Depends(require_api_key)):
         return summary
     except RuntimeError as e:
         raise HTTPException(status_code=503, detail=f"Clearinghouse communication error: {str(e)}")
+
+@app.get("/api/v1/compliance/mpfs-rates")
+def mpfs_rates_endpoint(
+    year: Optional[str] = None,
+    cpt_code: Optional[str] = None,
+    actor: str = Depends(require_api_key),
+):
+    """Returns verified CY 2026 & CY 2027 CMS Medicare Physician Fee Schedule national conversion factors,
+    CPT baseline rates, and 2027 policy transitions (G2211 -> Modifier B1/B2, RPM/RTM, ACP G0572/G0573, FY2027 ICD-10-CM)."""
+    res = coding_assistant.get_mpfs_schedule(year=year, cpt_code=cpt_code)
+    audit_event(actor, "MPFS_RATES_LOOKUP", "/api/v1/compliance/mpfs-rates", res.get("status", "UNKNOWN"))
+    return res
 
 @app.get("/api/v1/compliance/reference-data/status")
 def reference_data_status(actor: str = Depends(require_api_key)):
