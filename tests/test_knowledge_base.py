@@ -750,5 +750,47 @@ class TestRound2ChartIngestorClaimGateAndCodingAudit(unittest.TestCase):
                 self.assertIsNotNone(d["admission_date"], f"Missing Box 18 admission_date on {fn}")
 
 
+class TestCy2026And2027StandardsAndQuarterlySync(unittest.TestCase):
+    def setUp(self):
+        self.kb = MedicalCodingAssistant()
+
+    def test_mpfs_2026_and_2027_conversion_factors_and_rates_loaded(self):
+        sched = self.kb.get_mpfs_schedule()
+        self.assertTrue(sched["verified"])
+        self.assertAlmostEqual(sched["conversion_factors"]["2026"]["non_qp_standard"], 33.4009, places=4)
+        self.assertAlmostEqual(sched["conversion_factors"]["2026"]["qp_apm"], 33.5675, places=4)
+        self.assertAlmostEqual(sched["conversion_factors"]["2027"]["non_qp_standard"], 32.6286, places=4)
+        self.assertAlmostEqual(sched["conversion_factors"]["2027"]["qp_apm"], 32.9548, places=4)
+        # POS 31 Facility vs POS 32 Non-Facility differential for 99305
+        r_99305 = self.kb.get_mpfs_schedule(year="2026", cpt_code="99305")
+        self.assertTrue(r_99305["verified"])
+        self.assertLess(
+            r_99305["cpt_rate"]["99305"]["facility_pos31"],
+            r_99305["cpt_rate"]["99305"]["non_facility_pos32"],
+        )
+        # Unknown CPT code abstains cleanly
+        unknown = self.kb.get_mpfs_schedule(cpt_code="99999")
+        self.assertFalse(unknown["verified"])
+        self.assertEqual(unknown["status"], "ABSTAINED_UNVERIFIED")
+
+    def test_ask_assistant_returns_verified_2027_transitions_and_g0572_b1_b2(self):
+        res = self.kb.ask_assistant("What are the 2027 Medicare updates for G2211, Modifier B1, RPM, and G0572?")
+        self.assertTrue(res["verified"])
+        self.assertEqual(res["status"], "VERIFIED")
+        self.assertIn("32.6286", res["answer"])
+        self.assertIn("B1", res["answer"])
+        self.assertIn("G0572", res["answer"])
+        self.assertGreaterEqual(len(res["citations"]), 1)
+
+    def test_quarterly_sync_audit_runner_passes(self):
+        from scripts.quarterly_standards_sync import run_quarterly_audit
+        res = run_quarterly_audit(run_tests=False)
+        self.assertEqual(res["status"], "PASS")
+        self.assertTrue(res["checks"]["standards_json"]["exists"])
+        self.assertTrue(res["checks"]["mpfs_rates_json"]["exists"])
+        self.assertFalse(res["checks"]["mpfs_rates_json"]["stale"])
+        self.assertEqual(res["checks"]["mpfs_conversion_factors"]["2027_non_qp"], 32.6286)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,10 @@
 {
   "metadata": {
-    "version": "2026.1.0",
-    "effective_year": 2026,
+    "version": "2027.1.0",
+    "effective_year": "2026-2027",
+    "last_synced": "2026-11-24",
     "jurisdiction": "Florida (CMS Jurisdiction N - First Coast Service Options 09102 & FL AHCA Medicaid 77027)",
-    "zero_hallucination_policy": "All answers and validations must derive strictly from this verified file, simple_icd_10_cm (FY2026 NCHS), and CMS/FCSO CSV tables. Never invent CPT/ICD-10 codes, RVUs, fee-schedule dollar amounts, or payer policies."
+    "zero_hallucination_policy": "All answers and validations must derive strictly from this verified file, mpfs_rates_2026_2027.json, simple_icd_10_cm (NCHS), and CMS/FCSO CSV tables. Never invent CPT/ICD-10 codes, unverified local GPCI dollar amounts, or payer policies."
   },
   "cpt_codes": {
     "99202": {
@@ -236,14 +237,35 @@
       "citation": "AMA CPT 2026 Home or Residence Services (99341-99350); CMS CY2026 MPFS Final Rule"
     },
     "G2211": {
-      "category": "HCPCS Visit Complexity Add-On Code (Longitudinal Care)",
-      "mdm": "Add-on to Office/Outpatient (99202-99215) or Home/Residence (99341-99350) only",
+      "category": "HCPCS Visit Complexity Add-On Code (Active CY 2026; RETIRED Jan 1, 2027 -> Modifier B1/B2)",
+      "mdm": "Add-on to Office/Outpatient (99202-99215) or Home/Residence (99341-99350) only in CY 2026",
       "min_time_minutes": 0,
       "allowed_pos": ["02", "10", "11", "12", "13", "14", "16", "19", "20", "22"],
       "g2211_eligible": false,
       "medicare_payable": true,
-      "notes": "NEVER valid with SNF/NF codes (99304-99310), Inpatient (99221-99239), or ED (99281-99285). Not payable when base E/M has Modifier -25 unless paired with CMS-exempt Part B preventive service (AWV G0438/G0439, G0101, or vaccine administration).",
-      "citation": "CMS CY2024/CY2025/CY2026 Medicare Physician Fee Schedule Final Rule; MLN MM13473"
+      "retired_effective_date": "2027-01-01",
+      "notes": "CY 2026: Payable as flat add-on (~$17.37 national) on Office/Home E/M only — NEVER valid with SNF/NF codes (99304-99310), Inpatient, or ED, and not payable with Modifier -25 unless paired with CMS-exempt Part B preventive service. CY 2027 (effective Jan 1, 2027, CMS-1848-F): Standalone G2211 is RETIRED and replaced by Modifier -B1 (+16% complexity add-on) or Modifier -B2 (+32% for qualifying ACO/LEAD participants).",
+      "citation": "CMS CY 2026 (CMS-1832-F) & CY 2027 (CMS-1848-F) Medicare Physician Fee Schedule Final Rules; MLN MM13473"
+    },
+    "G0572": {
+      "category": "HCPCS Advance Care Planning by Clinical Staff (First 30 Minutes, Direct Supervision — Effective CY 2027)",
+      "mdm": "Clinical staff ACP under direct physician/QHP supervision (CPT 99497 reserved for physician/QHP personal time)",
+      "min_time_minutes": 16,
+      "allowed_pos": ["02", "10", "11", "12", "13", "22", "31", "32"],
+      "g2211_eligible": false,
+      "medicare_payable": true,
+      "effective_date": "2027-01-01",
+      "citation": "CMS CY 2027 Medicare Physician Fee Schedule Final Rule (CMS-1848-F)"
+    },
+    "G0573": {
+      "category": "HCPCS Advance Care Planning by Clinical Staff (Each Additional 30 Minutes — Effective CY 2027)",
+      "mdm": "Add-on to G0572 for additional 30-minute increments of clinical staff ACP under direct supervision",
+      "min_time_minutes": 30,
+      "allowed_pos": ["02", "10", "11", "12", "13", "22", "31", "32"],
+      "g2211_eligible": false,
+      "medicare_payable": true,
+      "effective_date": "2027-01-01",
+      "citation": "CMS CY 2027 Medicare Physician Fee Schedule Final Rule (CMS-1848-F)"
     },
     "17000": {
       "category": "Integumentary — Destruction of Premalignant Lesions (First Lesion)",
@@ -468,7 +490,17 @@
     "JZ": {
       "name": "Zero Drug Amount Discarded / Not Administered to Any Patient",
       "rule": "Mandatory on single-dose container Medicare Part B drug claim lines when NO drug amount was discarded.",
-      "citation": "CMS CY2023-CY2026 MPFS Single-Dose Container Policy; MLN MM13056"
+      "citation": "CMS CY2023-CY2027 MPFS Single-Dose Container Policy; MLN MM13056"
+    },
+    "B1": {
+      "name": "Longitudinal Visit Complexity Add-On (+16% — Effective Jan 1, 2027)",
+      "rule": "Effective CY 2027 (CMS-1848-F), replaces retired HCPCS code G2211 for standard clinicians serving as the ongoing focal point of care on eligible Office/Outpatient (99202-99215) or Home/Residence (99341-99350) E/M visits (+16% payment adjustment). Never valid on SNF/NF 99304-99310.",
+      "citation": "CMS CY 2027 Medicare Physician Fee Schedule Final Rule (CMS-1848-F)"
+    },
+    "B2": {
+      "name": "Enhanced ACO / LEAD Longitudinal Visit Complexity Add-On (+32% — Effective Jan 1, 2027)",
+      "rule": "Effective CY 2027 (CMS-1848-F), replaces G2211 for qualifying Medicare Shared Savings Program ACO or LEAD model clinicians (+32% payment adjustment on eligible Office/Outpatient or Home/Residence E/M visits). Never valid on SNF/NF 99304-99310.",
+      "citation": "CMS CY 2027 Medicare Physician Fee Schedule Final Rule (CMS-1848-F)"
     }
   },
   "pos_codes": {
@@ -516,9 +548,9 @@
     },
     "32": {
       "name": "Nursing Facility (NF — Non-Part A / Long-Term Care / Exhausted Part A)",
-      "rate_type": "Facility MPFS Rate",
-      "rule": "Report POS 32 when the resident is in a nursing facility WITHOUT an active Medicare Part A SNF stay (long-term custodial stay, Medicaid LTC, or exhausted Part A benefits). Compatible with 99304-99310; Part B SNF Consolidated Billing Part A stay bundle does not apply (except therapy still requires consolidated rules where applicable). Requires Loop 2310C (Box 32).",
-      "citation": "CMS Place of Service Code Set; CMS IOM Pub. 100-04, Ch. 6 & Ch. 12 § 30.6.13"
+      "rate_type": "Non-Facility MPFS Rate (Higher than POS 31 under CY 2026/2027 PE Methodology)",
+      "rule": "Report POS 32 when the resident is in a nursing facility WITHOUT an active Medicare Part A SNF stay (long-term custodial stay, Medicaid LTC, or exhausted Part A benefits). Compatible with 99304-99310. Under CMS CY 2026/2027 MPFS Final Rules, POS 32 reimburses at the higher non-facility rate compared to POS 31. Requires Loop 2310C (Box 32).",
+      "citation": "CMS Place of Service Code Set; CMS CY 2026 (CMS-1832-F) & CY 2027 (CMS-1848-F) MPFS; CMS IOM Pub. 100-04, Ch. 6 & Ch. 12 § 30.6.13"
     }
   },
   "medicare_fl_fcso": {
@@ -558,7 +590,8 @@
     "specificity_rule": "Section I.B.2 & Section I.B.18: Diagnosis codes must be reported to the highest number of characters available (billable leaf node). Category or subcategory headers (e.g., M54.5, E11, S72.14) are invalid under HIPAA 5010.",
     "signs_and_symptoms_rule": "Section I.B.4 & Section I.B.5: Signs and symptoms (e.g., knee pain M25.561, low back pain M54.50, fatigue R53.83) that are routine/integral to a confirmed definitive diagnosis on the same claim MUST NOT be coded separately.",
     "outpatient_uncertain_and_lab_rule": "Section III.B & Section IV.H / IV.K: Do NOT code 'rule out', 'suspected', 'probable', or 'questionable' diagnoses on outpatient/physician claims; code the documented symptoms/condition to highest certainty. Never assign a diagnosis (such as Anemia D64.9 or Hyponatremia E87.1) solely from raw abnormal laboratory values without explicit physician clinical interpretation.",
-    "citation": "ICD-10-CM Official Guidelines for Coding and Reporting FY2026 (CMS & CDC/NCHS, effective October 1, 2025 - September 30, 2026)"
+    "fy2027_updates": "Effective October 1, 2026 - September 30, 2027: 190 new codes, 30 deleted/non-billable codes, 4 revised titles (74,879 total billable codes). Key revisions: Sepsis (I.C.1.d broadened), Neoplasm treatment (I.C.2.e antineoplastic clarification), Hypertension/Crisis (I11/I16/I1A.-), Platelet defects (D69.11/D69.19), Postprocedural hypoglycemia (E89.830/E89.838), Secondary malignancy specificity (C78/C79).",
+    "citation": "ICD-10-CM Official Guidelines for Coding and Reporting FY2026 & FY2027 (CMS & CDC/NCHS, FY2027 effective October 1, 2026 - September 30, 2027)"
   },
   "fda_ndc_rules": {
     "format": "11-digit numeric 5-4-2 without hyphens or spaces",

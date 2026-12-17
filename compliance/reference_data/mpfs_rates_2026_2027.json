@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "schema_version": "2027.1.0",
+    "last_updated": "2026-11-24",
+    "next_quarterly_review": "2027-02-24",
+    "jurisdiction": "CMS National MPFS Baseline (apply local MAC GPCI for exact locality allowable; FL Jurisdiction N = FCSO 09102)",
+    "sources": [
+      "CMS CY 2026 Medicare Physician Fee Schedule Final Rule (CMS-1832-F)",
+      "CMS CY 2027 Medicare Physician Fee Schedule Final Rule (CMS-1848-F, effective January 1, 2027)",
+      "AMA CPT 2026 & 2027 Evaluation and Management / RPM / Telehealth / ACP Guidelines",
+      "CMS/NCHS FY 2027 ICD-10-CM Official Guidelines (effective October 1, 2026 - September 30, 2027)"
+    ]
+  },
+  "conversion_factors": {
+    "2026": {
+      "effective_date": "2026-01-01",
+      "non_qp_standard": 33.4009,
+      "qp_apm": 33.5675,
+      "rule_citation": "CMS CY 2026 MPFS Final Rule (CMS-1832-F) — dual CF under MACRA + temporary 2.5% statutory increase"
+    },
+    "2027": {
+      "effective_date": "2027-01-01",
+      "non_qp_standard": 32.6286,
+      "qp_apm": 32.9548,
+      "anesthesia_non_qp": 20.1060,
+      "anesthesia_qp": 20.3072,
+      "yoy_change_non_qp_pct": -2.31,
+      "yoy_change_qp_pct": -1.83,
+      "rule_citation": "CMS CY 2027 MPFS Final Rule (CMS-1848-F) — expiration of temporary 2.5% statutory update + -0.12% budget neutrality adjustment"
+    }
+  },
+  "policy_transitions_2027": {
+    "g2211_retired_replaced_by_b1_b2": {
+      "effective_date": "2027-01-01",
+      "summary": "Standalone HCPCS add-on code G2211 (~$17.37 flat in CY 2026) is retired for CY 2027 and replaced by E/M modifiers: Modifier -B1 (+16% complexity add-on for standard longitudinal primary/specialty care) and Modifier -B2 (+32% enhanced add-on for qualifying ACO / LEAD model participants). Neither applies to SNF/NF codes 99304-99310.",
+      "citation": "CMS CY 2027 MPFS Final Rule (CMS-1848-F)"
+    },
+    "same_day_em_mod25_0day_global_reduction": {
+      "effective_date": "2027-01-01",
+      "summary": "When an office/outpatient E/M with Modifier -25 is billed on the same day as a 0-day global procedure, the highest-valued service is paid at 100% and the secondary qualifying service is reduced by 20%.",
+      "citation": "CMS CY 2027 MPFS Final Rule (CMS-1848-F)"
+    },
+    "snf_facility_nonfacility_differential": {
+      "effective_date": "2026-01-01",
+      "summary": "CMS eliminated Facility (POS 31 Part A SNF) vs. Non-Facility (POS 32 NF) practice-expense parity for 99304-99310. POS 31 facility allowables are lower than POS 32 non-facility allowables.",
+      "citation": "CMS CY 2026 & CY 2027 MPFS Final Rules (CMS-1832-F, CMS-1848-F)"
+    },
+    "telehealth_extension_and_two_track_coding": {
+      "effective_date": "2026-01-01",
+      "medicare_home_extension_through": "2027-12-31",
+      "summary": "Medicare extended broad home telehealth flexibilities through Dec 31, 2027 and permanently removed subsequent SNF telehealth frequency caps (99307-99310). Medicare rejects AMA 98000-series telehealth CPT codes and requires standard E/M + POS 02/10 + Modifiers 95/93; commercial payers may adopt 98000-series.",
+      "citation": "CMS CY 2026/2027 MPFS Final Rules; AMA CPT 2026/2027 Telemedicine Guidelines"
+    },
+    "rpm_rtm_2027_updates": {
+      "effective_date": "2027-01-01",
+      "summary": "Separately reportable initiating visit mandatory for newly enrolled RPM/RTM patients starting Jan 1, 2027 (pre-2027 patients grandfathered); RTM aligned to established patients only; W-2 direct-employee staffing mandate delayed to Jan 1, 2029; existing CPT RPM/RTM codes (99453, 99454, 99457, 99458, 99445, 99470) retained.",
+      "citation": "CMS CY 2027 MPFS Final Rule (CMS-1848-F)"
+    },
+    "acp_clinical_staff_gcodes": {
+      "effective_date": "2027-01-01",
+      "summary": "New HCPCS G0572 and G0573 introduced for clinical staff Advance Care Planning under direct supervision; CPT 99497 and 99498 reserved strictly for billing physician/QHP personal time.",
+      "citation": "CMS CY 2027 MPFS Final Rule (CMS-1848-F)"
+    },
+    "icd10_cm_fy2027": {
+      "effective_date": "2026-10-01",
+      "end_date": "2027-09-30",
+      "new_codes": 190,
+      "deleted_or_nonbillable_codes": 30,
+      "revised_titles": 4,
+      "total_billable_codes": 74879,
+      "highlights": [
+        "Sepsis (I.C.1.d): broadened title removing 'infections resistant to antibiotics'.",
+        "Neoplasm Treatment (I.C.2.e): clarifies antineoplastic chemotherapy, immunotherapy, and radiation encounters.",
+        "Hypertension (I11/I16/I1A.-): updated hypertensive heart disease wording and added I1A.- to hypertensive crisis pathways.",
+        "New codes: D69.11/D69.19 platelet defects, E89.830/E89.838 postprocedural hypoglycemia, C78/C79 metastatic specificity, Z87.8901-Z87.8909/Z87.893."
+      ],
+      "citation": "CMS/NCHS FY 2027 ICD-10-CM Official Guidelines (effective October 1, 2026 - September 30, 2027)"
+    }
+  },
+  "cpt_national_rates": {
+    "99304": {
+      "description": "Initial Nursing Facility Care (SF/Low MDM, >=25m)",
+      "2026": { "facility_pos31": 71.14, "non_facility_pos32": 81.16, "recommended_billed_charge": 125.00 },
+      "2027": { "facility_pos31": 69.50, "non_facility_pos32": 79.28, "recommended_billed_charge": 125.00 }
+    },
+    "99305": {
+      "description": "Initial Nursing Facility Care (Moderate MDM, >=35m)",
+      "2026": { "facility_pos31": 119.58, "non_facility_pos32": 140.95, "recommended_billed_charge": 165.00 },
+      "2027": { "facility_pos31": 116.82, "non_facility_pos32": 137.69, "recommended_billed_charge": 165.00 }
+    },
+    "99306": {
+      "description": "Initial Nursing Facility Care (High MDM, >=45m CMS / 50m AMA)",
+      "2026": { "facility_pos31": 163.33, "non_facility_pos32": 194.36, "recommended_billed_charge": 215.00 },
+      "2027": { "facility_pos31": 159.56, "non_facility_pos32": 189.87, "recommended_billed_charge": 215.00 }
+    },
+    "99307": {
+      "description": "Subsequent Nursing Facility Care (SF MDM, >=10m)",
+      "2026": { "facility_pos31": 37.07, "non_facility_pos32": 41.96, "recommended_billed_charge": 85.00 },
+      "2027": { "facility_pos31": 36.21, "non_facility_pos32": 40.99, "recommended_billed_charge": 85.00 }
+    },
+    "99308": {
+      "description": "Subsequent Nursing Facility Care (Low MDM, >=15-20m)",
+      "2026": { "facility_pos31": 67.80, "non_facility_pos32": 79.22, "recommended_billed_charge": 115.00 },
+      "2027": { "facility_pos31": 66.23, "non_facility_pos32": 77.39, "recommended_billed_charge": 115.00 }
+    },
+    "99309": {
+      "description": "Subsequent Nursing Facility Care (Moderate MDM, >=30m)",
+      "2026": { "facility_pos31": 98.53, "non_facility_pos32": 114.80, "recommended_billed_charge": 160.00 },
+      "2027": { "facility_pos31": 96.25, "non_facility_pos32": 112.15, "recommended_billed_charge": 160.00 }
+    },
+    "99310": {
+      "description": "Subsequent Nursing Facility Care (High MDM, >=45m)",
+      "2026": { "facility_pos31": 140.28, "non_facility_pos32": 163.81, "recommended_billed_charge": 225.00 },
+      "2027": { "facility_pos31": 137.04, "non_facility_pos32": 160.03, "recommended_billed_charge": 225.00 }
+    },
+    "99202": {
+      "description": "Office/Outpatient New Patient (SF MDM, 15-29m)",
+      "2026": { "facility": 48.10, "non_facility": 80.50, "recommended_billed_charge": 95.00 },
+      "2027": { "facility": 46.99, "non_facility": 78.64, "recommended_billed_charge": 95.00 }
+    },
+    "99203": {
+      "description": "Office/Outpatient New Patient (Low MDM, 30-44m)",
+      "2026": { "facility": 71.48, "non_facility": 117.57, "recommended_billed_charge": 140.00 },
+      "2027": { "facility": 69.83, "non_facility": 122.00, "recommended_billed_charge": 140.00 }
+    },
+    "99204": {
+      "description": "Office/Outpatient New Patient (Moderate MDM, 45-59m)",
+      "2026": { "facility": 118.24, "non_facility": 186.71, "recommended_billed_charge": 210.00 },
+      "2027": { "facility": 115.51, "non_facility": 182.40, "recommended_billed_charge": 210.00 }
+    },
+    "99205": {
+      "description": "Office/Outpatient New Patient (High MDM, 60-74m)",
+      "2026": { "facility": 160.32, "non_facility": 236.81, "recommended_billed_charge": 275.00 },
+      "2027": { "facility": 156.62, "non_facility": 231.34, "recommended_billed_charge": 275.00 }
+    },
+    "99212": {
+      "description": "Office/Outpatient Established Patient (SF MDM, 10-19m)",
+      "2026": { "facility": 34.40, "non_facility": 60.12, "recommended_billed_charge": 75.00 },
+      "2027": { "facility": 33.61, "non_facility": 58.73, "recommended_billed_charge": 75.00 }
+    },
+    "99213": {
+      "description": "Office/Outpatient Established Patient (Low MDM, 20-29m)",
+      "2026": { "facility": 57.45, "non_facility": 95.19, "recommended_billed_charge": 115.00 },
+      "2027": { "facility": 56.12, "non_facility": 92.99, "recommended_billed_charge": 115.00 }
+    },
+    "99214": {
+      "description": "Office/Outpatient Established Patient (Moderate MDM, 30-39m)",
+      "2026": { "facility": 84.50, "non_facility": 135.61, "recommended_billed_charge": 175.00 },
+      "2027": { "facility": 82.55, "non_facility": 132.47, "recommended_billed_charge": 175.00 }
+    },
+    "99215": {
+      "description": "Office/Outpatient Established Patient (High MDM, 40-54m)",
+      "2026": { "facility": 124.25, "non_facility": 192.39, "recommended_billed_charge": 230.00 },
+      "2027": { "facility": 121.38, "non_facility": 187.94, "recommended_billed_charge": 230.00 }
+    },
+    "G2211": {
+      "description": "Visit Complexity Add-On (Active CY 2026 flat fee; RETIRED Jan 1, 2027 -> replaced by Modifier B1 +16% / B2 +32%)",
+      "2026": { "facility": 17.37, "non_facility": 17.37, "recommended_billed_charge": 25.00 },
+      "2027": { "status": "RETIRED", "replacement": "Modifier B1 (+16% of base E/M) or Modifier B2 (+32% for qualifying ACO/LEAD)" }
+    }
+  }
+}

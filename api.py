@@ -556,6 +556,15 @@ def office_ally_preflight_endpoint(req: OfficeAllyPreflightRequest, actor: str =
     )
     return res
 
+@app.get("/api/v1/office-ally/freefall/status")
+def freefall_portal_status_endpoint(actor: str = Depends(require_api_key)):
+    """Checks HIPAA-safe local Freefall desktop/portal agent readiness (installed binary,
+    local Ollama vision models, and safety controls for Office Ally & Availity portal fallback)."""
+    from transmission.freefall_portal_bridge import FreefallPortalBridge
+    status = FreefallPortalBridge().check_readiness()
+    audit_event(actor, "FREEFALL_STATUS", "/api/v1/office-ally/freefall/status", "READY" if status.get("ready_for_phi_portal_automation") else "NEEDS_SETUP")
+    return status
+
 # ---------------- Commercial Growth, Lead Scraping, CRM & Sales Engine ----------------
 
 @app.get("/api/v1/growth/leads")

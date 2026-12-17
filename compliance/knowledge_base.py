@@ -39,6 +39,12 @@ STANDARDS_JSON_PATH = os.path.join(
     "standards_2026.json",
 )
 
+MPFS_RATES_JSON_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "reference_data",
+    "mpfs_rates_2026_2027.json",
+)
+
 
 def valid_fl_medicaid_id(medicaid_id: Optional[str]) -> bool:
     """Validates standard 10-digit numeric Florida Medicaid (AHCA/FMMIS) Recipient ID."""
@@ -101,10 +107,49 @@ class MedicalCodingAssistant:
         self,
         standards_path: str = STANDARDS_JSON_PATH,
         ref_library: Optional[ReferenceDataLibrary] = None,
+        mpfs_rates_path: str = MPFS_RATES_JSON_PATH,
     ):
         with open(standards_path, "r", encoding="utf-8") as fh:
             self.standards: Dict[str, Any] = json.load(fh)
+        self.mpfs_rates: Dict[str, Any] = {}
+        if mpfs_rates_path and os.path.exists(mpfs_rates_path):
+            with open(mpfs_rates_path, "r", encoding="utf-8") as fh:
+                self.mpfs_rates = json.load(fh)
         self.ref_lib = ref_library or ReferenceDataLibrary()
+
+    def get_mpfs_schedule(self, year: Optional[str] = None, cpt_code: Optional[str] = None) -> Dict[str, Any]:
+        """Returns verified CY 2026 / CY 2027 CMS MPFS national conversion factors, policy transitions,
+        and CPT baseline rates from mpfs_rates_2026_2027.json (never fabricates unverified GPCI locality dollars)."""
+        if not self.mpfs_rates:
+            return {"status": "NOT_LOADED", "verified": False}
+        result: Dict[str, Any] = {
+            "status": "VERIFIED",
+            "verified": True,
+            "metadata": self.mpfs_rates.get("metadata", {}),
+            "conversion_factors": self.mpfs_rates.get("conversion_factors", {}),
+            "policy_transitions_2027": self.mpfs_rates.get("policy_transitions_2027", {}),
+        }
+        all_rates = self.mpfs_rates.get("cpt_national_rates", {})
+        if cpt_code:
+            code = str(cpt_code).strip().upper()
+            if code in all_rates:
+                entry = all_rates[code]
+                result["cpt_rate"] = {code: entry.get(str(year), entry) if year else entry}
+            else:
+                return self._abstain(
+                    f"CPT/HCPCS '{code}' is not in the verified CY 2026/2027 national MPFS table. "
+                    "Verify exact locality allowable via CMS RVU27A / FCSO MPFS Lookup (09102)."
+                )
+        else:
+            if year and str(year) in ("2026", "2027"):
+                yr = str(year)
+                result["cpt_national_rates"] = {
+                    k: {"description": v.get("description"), yr: v.get(yr)}
+                    for k, v in all_rates.items()
+                }
+            else:
+                result["cpt_national_rates"] = all_rates
+        return result
 
     # ── ICD-10-CM Live Tree Helpers ───────────────────────────────────────────
 
@@ -807,12 +852,29 @@ class MedicalCodingAssistant:
             cite("CMS IOM Pub. 100-04, Ch. 12, § 30.6.13; MLN Matters MM6740", "SNF Consultations & Modifier -AI", self.standards["cpt_codes"]["99304"]["notes"])
             cite("Social Security Act § 1888(e); 42 CFR § 411.15(p)", "POS 31 SNF Consolidated Billing vs POS 32", self.standards["pos_codes"]["31"]["rule"])
 
-        # 5. G2211 Complexity Add-On
-        if "g2211" in q_low:
+        # 5. G2211 Complexity Add-On & CY 2027 Modifier B1 / B2 Transition
+        if any(k in q_low for k in ("g2211", "modifier b1", "modifier b2", "b1 modifier", "b2 modifier")):
             g_meta = self.standards["cpt_codes"]["G2211"]
             if "G2211" not in matched_cpts:
-                sections.append(f"G2211 Rule: {g_meta['notes']}")
-                cite(g_meta["citation"], "HCPCS G2211 Eligibility", g_meta["notes"])
+                sections.append(f"G2211 / CY 2027 Modifier B1-B2 Rule: {g_meta['notes']}")
+                cite(g_meta["citation"], "HCPCS G2211 -> Modifier B1/B2 (CY 2027)", g_meta["notes"])
+
+        # 5b. CY 2027 Policy Transitions (RPM/RTM, ACP G0572/G0573, FY2027 ICD-10-CM, Same-day Mod-25)
+        if any(k in q_low for k in ("2027", "g0572", "g0573", "rpm", "rtm", "advance care planning", "fy2027", "fy 2027")) and self.mpfs_rates:
+            trans = self.mpfs_rates.get("policy_transitions_2027", {})
+            cfs = self.mpfs_rates.get("conversion_factors", {})
+            facts["cy2027_transitions"] = trans
+            facts["conversion_factors"] = cfs
+            sections.append(
+                f"CY 2027 CMS/AMA Standards (Effective Jan 1, 2027, CMS-1848-F): "
+                f"Non-QP Conversion Factor = ${cfs.get('2027', {}).get('non_qp_standard', 32.6286):.4f} (-2.31% from 2026 ${cfs.get('2026', {}).get('non_qp_standard', 33.4009):.4f}); "
+                f"QP Conversion Factor = ${cfs.get('2027', {}).get('qp_apm', 32.9548):.4f} (-1.83% from 2026 ${cfs.get('2026', {}).get('qp_apm', 33.5675):.4f}). "
+                f"G2211 retired -> Modifier B1 (+16%) / B2 (+32% ACO/LEAD). "
+                f"RPM/RTM requires a separately reportable initiating visit for newly enrolled patients starting Jan 1, 2027 (W-2 staffing delayed to 2029). "
+                f"New clinical-staff ACP codes G0572/G0573 added. "
+                f"FY 2027 ICD-10-CM (effective Oct 1, 2026): 190 new codes, 30 deleted/non-billable, 74,879 total billable codes."
+            )
+            cite("CMS CY 2027 MPFS Final Rule (CMS-1848-F); FY 2027 ICD-10-CM Official Guidelines", "CY 2027 Policy & Rate Updates", "Dual CF, B1/B2 complexity modifiers, RPM/RTM initiating visit, G0572/G0573, FY2027 ICD-10-CM.")
 
         # 6. Telehealth POS 02 vs POS 10 & Modifiers 95 / 93
         if any(k in q_low for k in ("telehealth", "telemedicine", "pos 02", "pos 10", "modifier 95", "modifier 93")):
