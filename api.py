@@ -23,6 +23,12 @@ from pydantic import BaseModel, Field
 # Ensure root is in path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=False)
+except ImportError:
+    pass
+
 from models.encounter import DocumentSourceType
 from pipeline import AutonomousMedicalBillingPipeline
 from compliance.knowledge_base import MedicalCodingAssistant

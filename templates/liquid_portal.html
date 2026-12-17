@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedBill AI — Liquid Soft-UI RCM &amp; Office Ally Companion</title>
+  <title>MedBill AI — Liquid Soft-UI Full RCM &amp; Office Ally Platform</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff6b2a'/%3E%3C/svg%3E" />
-  <meta name="description" content="Autonomous Medical Billing AI — Liquid Soft-UI companion for CMS 2026/2027 MPFS, AMA CPT, ICD-10-CM, QMB compliance, and Office Ally 5010A1 837P batch scrubbing." />
+  <meta name="description" content="Autonomous Medical Billing AI — Full Liquid Soft-UI platform for clinical coding, 8-tier scrutiny, HITL review, 2026/2027 CMS MPFS rates, Office Ally 5010A1 837P pre-flight, 835 ERA appeals, and NPPES CRM." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,8 +21,8 @@
       --shadow-dark: rgba(163, 173, 166, 0.62);
       --shadow-dark-soft: rgba(163, 173, 166, 0.42);
       --ink-primary: #111814;
-      --ink-secondary: #68726c;
-      --ink-muted: #939d97;
+      --ink-secondary: #626c66;
+      --ink-muted: #8d9791;
 
       /* Single Tangerine Accent */
       --tangerine-1: #ff6222;
@@ -53,80 +53,99 @@
       --liquid-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       min-height: 100vh;
-      background: radial-gradient(circle at 25% 18%, #e8edea 0%, var(--sage-bg) 52%, #d6dcd8 100%);
+      background: radial-gradient(circle at 20% 12%, #e9eeeb 0%, var(--sage-bg) 52%, #d4dbd6 100%);
       color: var(--ink-primary);
       font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-feature-settings: "tnum" 1, "cv02" 1;
       overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 18px 40px;
+      padding: 20px 20px 44px;
     }
 
-    /* Hidden SVG filters for true liquid metaball / gooey physics */
-    .svg-defs {
-      position: absolute;
-      width: 0;
-      height: 0;
-      pointer-events: none;
-    }
+    .svg-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
 
-    /* Whisper-quiet top bar for live demo controls */
-    .top-toolbar {
+    /* ── Top Full-App Soft-UI Header Bar ── */
+    .app-topbar {
+      max-width: 1280px;
+      margin: 0 auto 22px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #e5eae7, #dbe1dd);
+      box-shadow: var(--neu-raised-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      width: 100%;
-      max-width: 408px;
-      margin-bottom: 22px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--sage-surface);
-      box-shadow: var(--neu-raised-sm);
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand-chip {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       padding-left: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-3));
-      box-shadow: 0 0 10px var(--tangerine-glow);
+      box-shadow: 0 0 12px var(--tangerine-glow);
       animation: pulseDot 2.4s ease-in-out infinite;
     }
 
-    .brand-chip span.sub {
-      color: var(--ink-secondary);
-      font-weight: 500;
-      font-size: 11px;
-    }
+    .brand-sub { color: var(--ink-secondary); font-weight: 600; font-size: 11.5px; }
 
-    .toolbar-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .auth-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 12px;
+      border-radius: 999px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+    }
+
+    .auth-pill input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 175px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .status-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-secondary);
+    }
+
+    .status-chip.live {
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
+      color: #fff;
+      box-shadow: 0 5px 14px var(--tangerine-glow);
     }
 
     .mini-pill-btn {
@@ -135,59 +154,64 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: var(--sage-surface);
+      background: linear-gradient(145deg, #e6ebe8, #d9dfdb);
       box-shadow: var(--neu-raised-sm);
       color: var(--ink-primary);
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      transition: transform 0.2s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    .mini-pill-btn:hover {
-      color: var(--tangerine-1);
-      transform: translateY(-1px);
-    }
-
-    .mini-pill-btn:active {
-      box-shadow: var(--neu-inset);
-      transform: scale(0.97);
-    }
-
+    .mini-pill-btn:hover { color: var(--tangerine-1); transform: translateY(-1px); }
+    .mini-pill-btn:active { box-shadow: var(--neu-inset); transform: scale(0.97); }
     .mini-pill-btn.active {
       background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
       color: #fff;
-      box-shadow: 0 6px 16px var(--tangerine-glow);
+      box-shadow: 0 7px 18px var(--tangerine-glow);
     }
 
-    /* Main Stage Container — exact vertical 3-band proportions of @uxmurad Lull */
+    /* ── Main 2-Column Studio Grid: Left Liquid Companion + Right Full-App Workbench ── */
+    .studio-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 404px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .studio-grid { grid-template-columns: 1fr; justify-items: center; }
+      .workbench { width: 100%; }
+    }
+
+    /* ── LEFT COLUMN: EXACT @uxmurad LIQUID SOFT-UI 6-WIDGET COMPANION ── */
     .stage-wrap {
-      position: relative;
+      position: sticky;
+      top: 20px;
       width: 100%;
-      max-width: 408px;
+      max-width: 404px;
       min-height: 742px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
     }
 
-    /* Liquid Melt / Mitosis Overlay Layer (SVG Gooey Filter) */
     .liquid-stage {
       position: absolute;
-      inset: -24px;
+      inset: -20px;
       pointer-events: none;
       z-index: 20;
       opacity: 0;
       filter: url(#liquid-goo);
       transition: opacity 0.28s ease;
     }
-
-    .liquid-stage.active {
-      opacity: 1;
-    }
+    .liquid-stage.active { opacity: 1; }
 
     .goo-blob {
       position: absolute;
@@ -195,13 +219,12 @@
       border-radius: 34px;
       will-change: transform, width, height, border-radius;
       transition:
-        transform 0.92s var(--liquid-ease),
-        width 0.92s var(--liquid-ease),
-        height 0.92s var(--liquid-ease),
-        border-radius 0.92s var(--liquid-ease);
+        transform 0.9s var(--liquid-ease),
+        width 0.9s var(--liquid-ease),
+        height 0.9s var(--liquid-ease),
+        border-radius 0.9s var(--liquid-ease);
     }
 
-    /* Shadow halo underneath the liquid orb during merge */
     .liquid-shadow-halo {
       position: absolute;
       left: 50%;
@@ -211,63 +234,33 @@
       border-radius: 50%;
       transform: translate(-50%, -50%) scale(0.5);
       background: var(--sage-surface);
-      box-shadow:
-        -14px -14px 32px var(--shadow-light),
-        18px 18px 42px rgba(148, 160, 152, 0.72);
+      box-shadow: -14px -14px 32px var(--shadow-light), 18px 18px 42px rgba(148, 160, 152, 0.72);
       opacity: 0;
       pointer-events: none;
       z-index: 19;
       transition: transform 0.75s var(--liquid-ease), opacity 0.35s ease, border-radius 0.75s var(--liquid-ease);
     }
-
-    .liquid-shadow-halo.orb {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-      border-radius: 50%;
-    }
-
+    .liquid-shadow-halo.orb { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .liquid-shadow-halo.inflate {
-      opacity: 1;
-      width: 320px;
-      height: 360px;
-      border-radius: 68px;
+      opacity: 1; width: 320px; height: 360px; border-radius: 68px;
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* Actual 3-Band Interactive Widget Stack */
     .dashboard {
       position: relative;
       z-index: 10;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       transition: opacity 0.3s ease;
     }
+    .dashboard.melted { opacity: 0; pointer-events: none; }
 
-    .dashboard.melted {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .soft-content { transition: opacity 0.52s ease, filter 0.56s ease, transform 0.56s var(--spring); }
+    .dashboard.dissolving .soft-content { opacity: 0; filter: blur(8px); transform: scale(0.97); }
+    .dashboard.materializing .soft-content { opacity: 0.45; filter: blur(4px); transform: scale(0.99); }
 
-    /* Content blur-dissolve / materialize transition (frames 1.0s & 4.2s) */
-    .soft-content {
-      transition: opacity 0.55s ease, filter 0.6s ease, transform 0.6s var(--spring);
-    }
-
-    .dashboard.dissolving .soft-content {
-      opacity: 0;
-      filter: blur(8px);
-      transform: scale(0.97);
-    }
-
-    .dashboard.materializing .soft-content {
-      opacity: 0.45;
-      filter: blur(4px);
-      transform: scale(0.99);
-    }
-
-    /* Shared Soft-UI Card Shell */
     .neu-card {
       background: linear-gradient(145deg, #e5eae7, #dbe1dd);
       box-shadow: var(--neu-raised);
@@ -275,1049 +268,441 @@
       position: relative;
     }
 
-    /* ======================================================
-       BAND 1: TOP MAIN BENTO CARD (Date + Batch + Dial + Metaball)
-       ====================================================== */
-    .main-card {
-      padding: 22px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .main-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .date-time-block {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.08;
-    }
-
-    .date-big {
-      font-size: 29px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-big {
-      font-size: 23px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-top: 2px;
-    }
-
+    /* Band 1: Top Main Bento Card */
+    .main-card { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 15px; }
+    .main-header { display: flex; align-items: flex-start; justify-content: space-between; }
+    .date-time-block { display: flex; flex-direction: column; line-height: 1.08; }
+    .date-big { font-size: 28px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .time-big { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .header-badges { display: flex; gap: 8px; padding-top: 2px; }
     .tiny-orb-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: var(--sage-surface);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--ink-secondary);
-      font-size: 10px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all 0.2s var(--spring);
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: var(--sage-surface); box-shadow: var(--neu-raised-sm);
+      color: var(--ink-secondary); font-size: 10px; font-weight: 700;
+      display: grid; place-items: center; cursor: pointer; transition: all 0.2s var(--spring);
     }
+    .tiny-orb-badge:hover { color: var(--tangerine-1); transform: translateY(-1px); }
 
-    .tiny-orb-badge:hover {
-      color: var(--tangerine-1);
-      transform: translateY(-1px);
-    }
-
-    /* Recessed Current Batch Sub-Bar */
     .batch-subbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px 10px 16px;
-      border-radius: 20px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px 10px 16px; border-radius: 20px;
+      background: var(--sage-well); box-shadow: var(--neu-inset);
     }
-
-    .batch-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .micro-label {
-      font-size: 10.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      letter-spacing: 0.01em;
-    }
-
-    .batch-id-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .batch-id {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-    }
-
-    .batch-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-secondary);
-    }
-
-    .subbar-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .micro-label { font-size: 10.5px; font-weight: 500; color: var(--ink-secondary); }
+    .batch-id-row { display: flex; align-items: baseline; gap: 8px; }
+    .batch-id { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .batch-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); }
+    .subbar-btns { display: flex; gap: 8px; }
 
     .round-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(145deg, #e7ece9, #dae0dc);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--ink-primary);
-      display: grid;
-      place-items: center;
+      width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #dae0dc); box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary); display: grid; place-items: center;
       transition: transform 0.22s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
     }
+    .round-icon-btn:hover { color: var(--tangerine-1); transform: translateY(-1px); }
+    .round-icon-btn:active { box-shadow: var(--neu-inset); transform: scale(0.94); }
+    .round-icon-btn svg { width: 15px; height: 15px; stroke-width: 1.9; }
 
-    .round-icon-btn:hover {
-      color: var(--tangerine-1);
-      transform: translateY(-1px);
-    }
-
-    .round-icon-btn:active {
-      box-shadow: var(--neu-inset);
-      transform: scale(0.94);
-    }
-
-    .round-icon-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke-width: 1.9;
-    }
-
-    /* Main Card 2-Column Body: Left Dial + Right Dark Liquid Visualizer */
-    .main-body-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      align-items: center;
-      padding-top: 4px;
-    }
-
-    /* Left Module: Tactile Soft-UI Claim Progress Dial */
-    .dial-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .main-body-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: center; padding-top: 4px; }
+    .dial-wrap { display: flex; justify-content: center; }
     .dial-shell {
-      position: relative;
-      width: 174px;
-      height: 174px;
-      border-radius: 50%;
+      position: relative; width: 170px; height: 170px; border-radius: 50%;
       background: linear-gradient(145deg, #e6ebe8, #d9dfdb);
-      box-shadow:
-        -9px -9px 18px var(--shadow-light),
-        10px 10px 22px var(--shadow-dark);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      box-shadow: -9px -9px 18px var(--shadow-light), 10px 10px 22px var(--shadow-dark);
+      display: grid; place-items: center; cursor: pointer;
       transition: transform 0.25s var(--spring);
     }
-
-    .dial-shell:hover {
-      transform: scale(1.015);
-    }
-
-    .dial-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .dial-track {
-      fill: none;
-      stroke: rgba(163, 173, 166, 0.26);
-      stroke-width: 3.5;
-    }
-
+    .dial-shell:hover { transform: scale(1.015); }
+    .dial-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .dial-track { fill: none; stroke: rgba(163, 173, 166, 0.26); stroke-width: 3.5; }
     .dial-progress {
-      fill: none;
-      stroke: url(#tangerineArcGrad);
-      stroke-width: 4;
-      stroke-linecap: round;
+      fill: none; stroke: url(#tangerineArcGrad); stroke-width: 4; stroke-linecap: round;
       filter: drop-shadow(0 0 6px var(--tangerine-glow));
       transition: stroke-dashoffset 0.55s var(--liquid-ease);
     }
-
-    .dial-ticks {
-      position: absolute;
-      inset: 11px;
-      pointer-events: none;
-    }
-
-    .dial-tick {
-      position: absolute;
-      background: rgba(17, 24, 20, 0.42);
-      border-radius: 2px;
-    }
+    .dial-ticks { position: absolute; inset: 11px; pointer-events: none; }
+    .dial-tick { position: absolute; background: rgba(17, 24, 20, 0.42); border-radius: 2px; }
     .dial-tick.t12 { top: 0; left: 50%; width: 1.5px; height: 9px; transform: translateX(-50%); }
     .dial-tick.t6  { bottom: 0; left: 50%; width: 1.5px; height: 9px; transform: translateX(-50%); }
     .dial-tick.t3  { right: 0; top: 50%; width: 9px; height: 1.5px; transform: translateY(-50%); }
     .dial-tick.t9  { left: 0; top: 50%; width: 9px; height: 1.5px; transform: translateY(-50%); }
 
-    /* Rotating Needle with Glowing Tangerine Tip */
     .dial-hand-pivot {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
-      transition: transform 0.55s var(--liquid-ease);
+      position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;
+      pointer-events: none; transition: transform 0.55s var(--liquid-ease);
     }
-
     .dial-hand-arm {
-      position: absolute;
-      bottom: 50%;
-      width: 2px;
-      height: 67px;
+      position: absolute; bottom: 50%; width: 2px; height: 65px;
       background: linear-gradient(to top, rgba(17, 24, 20, 0.85), rgba(17, 24, 20, 0.5));
-      border-radius: 2px;
-      transform-origin: bottom center;
+      border-radius: 2px; transform-origin: bottom center;
     }
-
     .dial-hand-tip {
-      position: absolute;
-      top: -5px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      background: var(--tangerine-1);
+      position: absolute; top: -5px; left: 50%; width: 8px; height: 8px; border-radius: 50%;
+      transform: translateX(-50%); background: var(--tangerine-1);
       box-shadow: 0 0 10px 2px var(--tangerine-glow);
     }
-
-    .dial-center-cap {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #232b26;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      z-index: 3;
-    }
-
+    .dial-center-cap { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #232b26; z-index: 3; }
     .dial-readout {
-      position: relative;
-      z-index: 4;
-      margin-top: 46px;
-      padding: 2px 8px;
-      border-radius: 10px;
-      background: rgba(224, 229, 226, 0.78);
-      backdrop-filter: blur(2px);
-      text-align: center;
-      pointer-events: none;
+      position: relative; z-index: 4; margin-top: 46px; padding: 2px 8px; border-radius: 10px;
+      background: rgba(224, 229, 226, 0.82); backdrop-filter: blur(2px);
+      text-align: center; pointer-events: none;
     }
+    .dial-value { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .dial-sub { font-size: 9.5px; font-weight: 600; color: var(--ink-secondary); margin-top: 1px; }
 
-    .dial-value {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .dial-sub {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-    }
-
-    /* Right Module: Dark Liquid Metaball EDI Visualizer */
-    .visualizer-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-    }
-
+    .visualizer-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .dark-visualizer {
-      position: relative;
-      width: 132px;
-      height: 124px;
-      border-radius: 24px;
+      position: relative; width: 130px; height: 122px; border-radius: 24px;
       background: radial-gradient(circle at 30% 25%, #1d2922 0%, var(--dark-screen-1) 78%);
-      box-shadow:
-        inset 0 2px 10px rgba(0, 0, 0, 0.65),
-        -4px -4px 10px rgba(255, 255, 255, 0.7),
-        6px 6px 14px rgba(154, 165, 158, 0.55);
-      overflow: hidden;
-      cursor: pointer;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.65), -4px -4px 10px rgba(255,255,255,0.7), 6px 6px 14px rgba(154,165,158,0.55);
+      overflow: hidden; cursor: pointer;
     }
-
     .viz-status-dot {
-      position: absolute;
-      top: 9px;
-      right: 9px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(240, 245, 242, 0.92);
-      display: grid;
-      place-items: center;
-      z-index: 4;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      position: absolute; top: 9px; right: 9px; width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(240, 245, 242, 0.92); display: grid; place-items: center; z-index: 4;
     }
-
     .viz-status-dot::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
       background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-3));
       box-shadow: 0 0 6px var(--tangerine-glow);
     }
-
-    .metaball-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      filter: url(#metaball-goo);
-    }
-
-    .viz-blob {
-      fill: url(#metaballGrad);
-      transform-origin: center;
-    }
-
-    .viz-caption {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 136px;
-    }
-
+    .metaball-canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#metaball-goo); }
+    .viz-blob { fill: url(#metaballGrad); }
+    .viz-caption { font-size: 10px; font-weight: 600; color: var(--ink-secondary); text-align: center; }
     .viz-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 112px;
-      padding: 5px 8px;
-      border-radius: 999px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
+      display: flex; align-items: center; justify-content: space-between;
+      width: 110px; padding: 5px 8px; border-radius: 999px;
+      background: var(--sage-well); box-shadow: var(--neu-inset);
     }
-
     .viz-ctrl-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(145deg, #e7ece9, #d9dfdb);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--ink-primary);
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s var(--spring), color 0.2s ease, box-shadow 0.2s ease;
+      width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #d9dfdb); box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary); display: grid; place-items: center;
+      transition: transform 0.2s var(--spring), color 0.2s ease;
     }
+    .viz-ctrl-btn:hover { color: var(--tangerine-1); transform: scale(1.06); }
+    .viz-ctrl-btn svg { width: 11px; height: 11px; fill: currentColor; }
 
-    .viz-ctrl-btn:hover {
-      color: var(--tangerine-1);
-      transform: scale(1.06);
-    }
-
-    .viz-ctrl-btn:active {
-      box-shadow: var(--neu-inset);
-      transform: scale(0.93);
-    }
-
-    .viz-ctrl-btn svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
-    }
-
-    /* ======================================================
-       BAND 2: MIDDLE ACTION BAR (Recessed -> Glowing Tangerine Pill + Circular +)
-       ====================================================== */
-    .action-bar-card {
-      padding: 13px 14px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    /* Band 2: Action Bar */
+    .action-bar-card { padding: 12px 13px; border-radius: 999px; display: flex; align-items: center; gap: 13px; }
     .primary-action-pill {
-      flex: 1;
-      height: 54px;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      position: relative;
-      /* Idle state: recessed sage well */
-      background: var(--sage-well);
-      color: var(--ink-primary);
-      box-shadow: var(--neu-inset);
-      transition:
-        background 0.42s ease,
-        color 0.35s ease,
-        box-shadow 0.42s var(--spring),
-        transform 0.25s var(--spring);
+      flex: 1; height: 52px; border: none; outline: none; cursor: pointer; border-radius: 999px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--sage-well); color: var(--ink-primary); box-shadow: var(--neu-inset);
+      transition: all 0.38s var(--spring);
     }
-
-    .primary-action-pill:hover {
-      transform: translateY(-1px);
-    }
-
-    .primary-action-pill:active {
-      transform: scale(0.98);
-    }
-
-    /* Active state: luminous glowing tangerine CTA */
     .primary-action-pill.is-active {
       background: linear-gradient(135deg, #ff6322 0%, #ff7838 55%, #ff8a4e 100%);
-      color: #ffffff;
-      box-shadow:
-        0 10px 24px rgba(255, 102, 38, 0.48),
-        0 2px 8px rgba(255, 114, 52, 0.32),
-        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255,102,38,0.48), inset 0 1px 2px rgba(255,255,255,0.45);
     }
-
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.85;
-      transition: transform 0.3s var(--spring);
-    }
-
-    .primary-action-pill.is-active .pill-dot {
-      background: #fff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-      animation: pulseDot 1.6s ease-in-out infinite;
-    }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .primary-action-pill.is-active .pill-dot { background: #fff; box-shadow: 0 0 8px #fff; animation: pulseDot 1.6s infinite; }
 
     .plus-orb-btn {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(145deg, #e7ece9, #d8deda);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--ink-primary);
-      font-size: 22px;
-      font-weight: 400;
-      display: grid;
-      place-items: center;
-      transition: transform 0.24s var(--spring), color 0.2s ease, box-shadow 0.2s ease;
+      width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #d8deda); box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary); font-size: 22px; display: grid; place-items: center;
+      transition: transform 0.24s var(--spring), color 0.2s ease;
     }
+    .plus-orb-btn:hover { color: var(--tangerine-1); transform: rotate(90deg) scale(1.04); }
 
-    .plus-orb-btn:hover {
-      color: var(--tangerine-1);
-      transform: rotate(90deg) scale(1.04);
-    }
-
-    .plus-orb-btn:active {
-      box-shadow: var(--neu-inset);
-    }
-
-    /* ======================================================
-       BAND 3: BOTTOM 3-COLUMN WIDGET ROW
-       ====================================================== */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 0.86fr 1.16fr 0.98fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    /* Col 1: Vertical Liquid Slider Capsule (Clean Claim Rate) */
+    /* Band 3: 3-Column Bottom Row */
+    .bottom-grid { display: grid; grid-template-columns: 0.86fr 1.16fr 0.98fr; gap: 15px; align-items: stretch; }
     .liquid-slider-card {
-      border-radius: 999px;
-      padding: 18px 14px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 282px;
-      user-select: none;
+      border-radius: 999px; padding: 16px 12px 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      min-height: 274px; user-select: none;
     }
-
-    .slider-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      text-align: center;
-    }
-
-    .slider-icon {
-      width: 14px;
-      height: 14px;
-      color: var(--ink-secondary);
-      margin-bottom: 2px;
-    }
-
-    .slider-pct {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .slider-label {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-    }
-
+    .slider-head { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .slider-icon { width: 14px; height: 14px; color: var(--ink-secondary); }
+    .slider-pct { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .slider-label { font-size: 9.5px; font-weight: 500; color: var(--ink-secondary); }
     .slider-trough {
-      position: relative;
-      width: 44px;
-      height: 166px;
-      border-radius: 999px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset-deep);
-      overflow: hidden;
-      cursor: ns-resize;
-      margin-top: 10px;
+      position: relative; width: 42px; height: 162px; border-radius: 999px;
+      background: var(--sage-well); box-shadow: var(--neu-inset-deep);
+      overflow: hidden; cursor: ns-resize; margin-top: 8px;
     }
-
     .slider-liquid {
-      position: absolute;
-      left: 4px;
-      right: 4px;
-      bottom: 4px;
-      height: 64%;
-      border-radius: 999px;
+      position: absolute; left: 4px; right: 4px; bottom: 4px; height: 70%; border-radius: 999px;
       background: linear-gradient(180deg, #ff8f55 0%, #ff6c2c 55%, #f55818 100%);
-      box-shadow:
-        0 -4px 14px rgba(255, 118, 54, 0.55),
-        inset 0 2px 6px rgba(255, 224, 200, 0.65);
+      box-shadow: 0 -4px 14px rgba(255,118,54,0.55), inset 0 2px 6px rgba(255,224,200,0.65);
       transition: height 0.28s var(--liquid-ease);
     }
 
-    .slider-liquid::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 232, 214, 0.45);
-    }
-
-    /* Col 2: Compliance Pulse Orb Capsule (replaces Breathe Orb) */
     .orb-card {
-      border-radius: 999px;
-      padding: 20px 14px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      cursor: pointer;
+      border-radius: 999px; padding: 18px 12px; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; text-align: center; cursor: pointer;
     }
-
-    .orb-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ink-primary);
-    }
-
-    .orb-sub {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-    }
-
+    .orb-title { font-size: 14px; font-weight: 700; }
+    .orb-sub { font-size: 9.5px; color: var(--ink-secondary); margin-top: 2px; }
     .orb-ring-well {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #d7ddd9, #e5eae7);
-      box-shadow: var(--neu-inset-deep);
-      display: grid;
-      place-items: center;
-      margin: 12px 0;
+      position: relative; width: 92px; height: 92px; border-radius: 50%;
+      background: linear-gradient(145deg, #d7ddd9, #e5eae7); box-shadow: var(--neu-inset-deep);
+      display: grid; place-items: center; margin: 10px 0;
     }
-
     .orb-inner-halo {
-      position: absolute;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 112, 48, 0.34) 0%, rgba(255, 112, 48, 0) 72%);
+      position: absolute; width: 66px; height: 66px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,112,48,0.34) 0%, rgba(255,112,48,0) 72%);
       animation: breatheHalo 5.6s ease-in-out infinite;
     }
-
     .orb-core {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%;
       background: radial-gradient(circle at 38% 35%, #ffa26e 0%, #ff6b2a 60%, #e85012 100%);
-      box-shadow:
-        0 0 18px 4px var(--tangerine-glow),
-        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 18px 4px var(--tangerine-glow), inset 0 2px 4px rgba(255,255,255,0.5);
       animation: breatheCore 5.6s ease-in-out infinite;
     }
+    .orb-card.paused .orb-inner-halo, .orb-card.paused .orb-core { animation-play-state: paused; }
+    .orb-phase { font-size: 14px; font-weight: 700; }
+    .orb-cycle { font-size: 9.5px; color: var(--ink-secondary); margin-top: 2px; }
 
-    .orb-card.paused .orb-inner-halo,
-    .orb-card.paused .orb-core {
-      animation-play-state: paused;
-    }
-
-    .orb-phase {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--ink-primary);
-    }
-
-    .orb-cycle {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-    }
-
-    /* Col 3: Stacked Toggle + Streak Gauge */
-    .right-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
+    .right-stack { display: flex; flex-direction: column; gap: 15px; }
     .toggle-card {
-      border-radius: 28px;
-      padding: 16px 14px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: center;
-      flex: 1;
+      border-radius: 28px; padding: 14px 12px 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 12px; text-align: center; flex: 1;
     }
+    .toggle-title { font-size: 11.5px; font-weight: 700; }
+    .toggle-sub { font-size: 9.5px; color: var(--ink-secondary); margin-top: 2px; }
 
-    .toggle-title {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.2;
-    }
-
-    .toggle-sub {
-      font-size: 9.5px;
-      color: var(--ink-secondary);
-      margin-top: 2px;
-    }
-
-    /* Gooey Tactile Toggle Switch */
     .gooey-switch {
-      position: relative;
-      width: 72px;
-      height: 36px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset-deep);
-      padding: 4px;
-      transition: background 0.35s ease, box-shadow 0.35s ease;
+      position: relative; width: 72px; height: 36px; border-radius: 999px; border: none; cursor: pointer;
+      background: var(--sage-well); box-shadow: var(--neu-inset-deep); padding: 4px;
     }
-
     .gooey-switch-fill {
-      position: absolute;
-      inset: 3px;
-      border-radius: 999px;
+      position: absolute; inset: 3px; border-radius: 999px;
       background: linear-gradient(90deg, #ff6424 0%, #ff8345 100%);
       box-shadow: 0 4px 14px var(--tangerine-glow);
-      opacity: 0;
-      transform: scaleX(0.35);
-      transform-origin: left center;
+      opacity: 0; transform: scaleX(0.35); transform-origin: left center;
       transition: opacity 0.32s ease, transform 0.42s var(--spring);
     }
-
-    .gooey-switch.is-on .gooey-switch-fill {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-
+    .gooey-switch.is-on .gooey-switch-fill { opacity: 1; transform: scaleX(1); }
     .gooey-thumb {
-      display: block;
-      position: relative;
-      z-index: 2;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #f3f6f4, #dde3df);
-      box-shadow:
-        -2px -2px 5px rgba(255, 255, 255, 0.9),
-        3px 3px 8px rgba(120, 130, 124, 0.45);
-      transform: translateX(0);
-      transition: transform 0.44s var(--spring), width 0.22s ease;
+      display: block; position: relative; z-index: 2; width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(145deg, #f7faf8, #dee4e0);
+      box-shadow: -2px -2px 5px rgba(255,255,255,0.92), 3px 3px 8px rgba(105,115,109,0.45);
+      transform: translateX(0); transition: transform 0.44s var(--spring), width 0.2s ease;
     }
+    .gooey-switch.is-on .gooey-thumb { transform: translateX(36px); }
 
-    .gooey-switch.is-on .gooey-thumb {
-      transform: translateX(36px);
-    }
-
-    .gooey-switch:active .gooey-thumb {
-      width: 34px;
-    }
-
-    /* Bottom-Right Card: Clean Claims Ring Gauge */
     .streak-card {
-      border-radius: 28px;
-      padding: 15px 12px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: 1;
-      cursor: pointer;
+      border-radius: 28px; padding: 14px 12px 13px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 7px; flex: 1; cursor: pointer;
     }
-
     .ring-gauge {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
-      display: grid;
-      place-items: center;
+      position: relative; width: 76px; height: 76px; border-radius: 50%;
+      background: var(--sage-well); box-shadow: var(--neu-inset);
+      display: grid; place-items: center;
     }
-
-    .ring-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
+    .ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
     .ring-arc {
-      fill: none;
-      stroke: url(#tangerineArcGrad);
-      stroke-width: 5.5;
-      stroke-linecap: round;
+      fill: none; stroke: url(#tangerineArcGrad); stroke-width: 5.5; stroke-linecap: round;
       filter: drop-shadow(0 0 5px var(--tangerine-glow));
       transition: stroke-dashoffset 0.7s var(--liquid-ease);
     }
-
     .ring-inner-disk {
-      position: relative;
-      z-index: 2;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #e7ece9, #dae0dc);
+      position: relative; z-index: 2; width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(145deg, #e7ece9, #dae0dc); box-shadow: var(--neu-raised-sm);
+      display: grid; place-items: center; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .streak-label { font-size: 10px; font-weight: 600; color: var(--ink-secondary); }
+
+    /* ── RIGHT COLUMN: FULL-APP LIQUID SOFT-UI WORKBENCH ── */
+    .workbench {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .wb-tabs-bar {
+      padding: 10px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #e5eae7, #dbe1dd);
       box-shadow: var(--neu-raised-sm);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .streak-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    /* Live Status Footer Pill */
-    .status-footnote {
-      margin-top: 22px;
-      width: 100%;
-      max-width: 408px;
-      padding: 10px 16px;
-      border-radius: 20px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
       display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wb-tab-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: transparent;
+      transition: all 0.26s var(--spring);
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--ink-secondary);
+      gap: 6px;
     }
 
-    .status-footnote strong {
-      color: var(--ink-primary);
-      font-weight: 700;
+    .wb-tab-btn:hover { color: var(--ink-primary); }
+
+    .wb-tab-btn.active {
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
+      color: #fff;
+      box-shadow: 0 7px 18px var(--tangerine-glow);
     }
 
-    .status-accent {
-      color: var(--tangerine-1);
-      font-weight: 700;
+    .wb-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(17, 24, 20, 0.1);
     }
+    .wb-tab-btn.active .wb-badge { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-    /* ======================================================
-       SOFT-UI SLIDE-OVER DRAWER (Real Batch + 2026/2027 MPFS + Code Check)
-       ====================================================== */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 34, 28, 0.24);
-      backdrop-filter: blur(6px);
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer-panel {
-      width: min(460px, 94vw);
-      height: 100%;
-      background: var(--sage-bg);
-      box-shadow: -16px 0 40px rgba(45, 58, 50, 0.18);
-      padding: 24px 22px;
-      overflow-y: auto;
-      transform: translateX(100%);
-      transition: transform 0.42s var(--liquid-ease);
+    .wb-card {
+      padding: 24px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #e5eae7, #dbe1dd);
+      box-shadow: var(--neu-raised);
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .drawer-backdrop.open .drawer-panel {
-      transform: translateX(0);
-    }
+    .wb-panel { display: none; flex-direction: column; gap: 18px; }
+    .wb-panel.active { display: flex; }
 
-    .drawer-head {
+    .wb-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .drawer-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .wb-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+    .wb-desc { font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px; }
 
-    .drawer-section {
-      padding: 16px;
-      border-radius: 24px;
-      background: var(--sage-surface);
-      box-shadow: var(--neu-raised-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .drawer-section h3 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-secondary);
-    }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; } }
 
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-secondary); padding-left: 4px; }
 
-    .rate-tile {
-      padding: 12px;
+    .soft-input, .soft-textarea, .soft-select {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 11px 14px;
       border-radius: 16px;
       background: var(--sage-well);
       box-shadow: var(--neu-inset);
-    }
-
-    .rate-tile .lbl { font-size: 10px; color: var(--ink-secondary); font-weight: 600; }
-    .rate-tile .val { font-size: 17px; font-weight: 800; color: var(--ink-primary); margin-top: 2px; }
-    .rate-tile .delta { font-size: 10px; font-weight: 700; color: var(--tangerine-1); margin-top: 2px; }
-
-    .claim-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 220px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .claim-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
-      font-size: 11.5px;
-    }
-
-    .claim-row .name { font-weight: 700; color: var(--ink-primary); }
-    .claim-row .meta { font-size: 10px; color: var(--ink-secondary); }
-    .badge-clean {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
-      color: #fff;
-    }
-    .badge-hold {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--sage-surface);
-      box-shadow: var(--neu-raised-sm);
-      color: var(--ink-secondary);
-    }
-
-    /* Quick Code Check Inputs inside Drawer */
-    .soft-input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.7fr;
-      gap: 8px;
-    }
-
-    .soft-input {
-      border: none;
-      outline: none;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--sage-well);
-      box-shadow: var(--neu-inset);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--ink-primary);
     }
 
-    .code-check-out {
-      padding: 12px;
-      border-radius: 16px;
+    .soft-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .soft-well-box {
+      padding: 16px;
+      border-radius: 22px;
       background: var(--sage-well);
       box-shadow: var(--neu-inset);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .soft-pre {
+      padding: 14px;
+      border-radius: 18px;
+      background: #101813;
+      color: #d7e8dc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11.5px;
       line-height: 1.5;
-      color: var(--ink-primary);
+      max-height: 280px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.25); opacity: 1; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 760px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-tile {
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+    }
+    .kpi-tile .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-secondary); }
+    .kpi-tile .val { font-size: 19px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-tile .sub { font-size: 10.5px; font-weight: 600; color: var(--tangerine-1); margin-top: 2px; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+    .list-item {
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #e7ece9, #dce2de);
+      box-shadow: var(--neu-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
+    .tag-orange {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2)); color: #fff;
+    }
+    .tag-sage {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      background: var(--sage-well); box-shadow: var(--neu-inset); color: var(--ink-secondary);
+    }
+
+    .action-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    @keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.25); opacity: 1; } }
     @keyframes breatheCore {
-      0%, 100% { transform: scale(0.86); box-shadow: 0 0 12px 2px var(--tangerine-glow-soft); }
-      45%      { transform: scale(1.36); box-shadow: 0 0 28px 8px var(--tangerine-glow); }
+      0%,100% { transform: scale(0.86); box-shadow: 0 0 12px 2px var(--tangerine-glow-soft); }
+      45%     { transform: scale(1.36); box-shadow: 0 0 28px 8px var(--tangerine-glow); }
     }
-
     @keyframes breatheHalo {
-      0%, 100% { transform: scale(0.75); opacity: 0.45; }
-      45%      { transform: scale(1.28); opacity: 0.95; }
-    }
-
-    @media (max-width: 440px) {
-      .main-body-grid { grid-template-columns: 1fr 0.9fr; gap: 10px; }
-      .dial-shell { width: 152px; height: 152px; }
-      .dark-visualizer { width: 122px; height: 116px; }
+      0%,100% { transform: scale(0.75); opacity: 0.45; }
+      45%     { transform: scale(1.28); opacity: 0.95; }
     }
   </style>
 </head>
 <body>
-  <!-- Hidden SVG Gooey & Gradient Definitions -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
-      <!-- Metaball filter for dark tangerine liquid visualizer -->
       <filter id="metaball-goo">
         <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
         <feComposite in="SourceGraphic" in2="goo" operator="atop" />
       </filter>
-
-      <!-- Full-widget liquid melt & mitosis filter -->
       <filter id="liquid-goo">
         <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
-        <feColorMatrix in="blur" mode="matrix"
-          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
       </filter>
-
       <linearGradient id="tangerineArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#ff8f55" />
         <stop offset="55%" stop-color="#ff6b2a" />
         <stop offset="100%" stop-color="#f25214" />
       </linearGradient>
-
       <radialGradient id="metaballGrad" cx="35%" cy="32%" r="68%">
         <stop offset="0%" stop-color="#ffb285" />
         <stop offset="52%" stop-color="#ff7436" />
@@ -1326,322 +711,449 @@
     </defs>
   </svg>
 
-  <!-- Minimal Whisper-Quiet Top Bar -->
-  <header class="top-toolbar" aria-label="MedBill AI Controls">
+  <!-- TOP FULL-APP CONTROL BAR -->
+  <header class="app-topbar">
     <div class="brand-chip">
       <span class="brand-dot"></span>
       <span>MedBill AI</span>
-      <span class="sub">· Liquid RCM</span>
+      <span class="brand-sub">· Full Liquid RCM Platform (2026 / 2027)</span>
     </div>
-    <div class="toolbar-actions">
-      <button class="mini-pill-btn" id="btnReplayLiquid" title="Replay Liquid Melt & Split Animation">
-        💧 Morph
-      </button>
-      <button class="mini-pill-btn" id="btnOpenDrawer" title="Inspect Batch, 2027 MPFS & Code Checker">
-        ⚡ Inspector
-      </button>
+    <div class="topbar-right">
+      <div class="auth-pill">
+        <input id="globalApiKey" type="password" placeholder="Enter X-API-Key..." aria-label="HIPAA API Key" />
+        <button class="mini-pill-btn active" id="btnConnectGlobal" style="padding:5px 12px;">Connect</button>
+      </div>
+      <span class="status-chip" id="globalConnChip">NOT CONNECTED</span>
+      <button class="mini-pill-btn" id="btnReplayLiquid" title="Replay Liquid Melt &amp; Split">💧 Morph</button>
     </div>
   </header>
 
-  <!-- Centered 3-Band Liquid Soft-UI Stage -->
-  <main class="stage-wrap">
-    <!-- Liquid Orb Shadow Halo (for Merge & Inflate phases) -->
-    <div class="liquid-shadow-halo" id="liquidHalo"></div>
+  <!-- MAIN 2-COLUMN STUDIO -->
+  <div class="studio-grid">
+    <!-- LEFT COLUMN: SIGNATURE 6-WIDGET LIQUID SOFT-UI COMPANION -->
+    <aside class="stage-wrap" aria-label="Liquid RCM Companion">
+      <div class="liquid-shadow-halo" id="liquidHalo"></div>
+      <div class="liquid-stage" id="liquidStage" aria-hidden="true">
+        <div class="goo-blob" id="blobMain"></div>
+        <div class="goo-blob" id="blobAction"></div>
+        <div class="goo-blob" id="blobSlider"></div>
+        <div class="goo-blob" id="blobOrb"></div>
+        <div class="goo-blob" id="blobToggle"></div>
+        <div class="goo-blob" id="blobStreak"></div>
+      </div>
 
-    <!-- Gooey Liquid Mitosis Layer (6 morphing soft-UI blobs) -->
-    <div class="liquid-stage" id="liquidStage" aria-hidden="true">
-      <div class="goo-blob" id="blobMain"></div>
-      <div class="goo-blob" id="blobAction"></div>
-      <div class="goo-blob" id="blobSlider"></div>
-      <div class="goo-blob" id="blobOrb"></div>
-      <div class="goo-blob" id="blobToggle"></div>
-      <div class="goo-blob" id="blobStreak"></div>
-    </div>
-
-    <!-- Actual Interactive 6-Widget Soft-UI Dashboard -->
-    <section class="dashboard" id="dashboard" aria-label="Medical Billing AI Companion">
-      <!-- BAND 1: TOP MAIN BENTO CARD -->
-      <article class="neu-card main-card">
-        <div class="main-header soft-content">
-          <div class="date-time-block">
-            <div class="date-big" id="liveDate">17/12</div>
-            <div class="time-big" id="liveTime">11:05 AM</div>
-          </div>
-          <div class="header-badges">
-            <button class="tiny-orb-badge" id="badgeOA" title="Office Ally Receiver ID 330897513 · Payer 09102">OA</button>
-            <button class="tiny-orb-badge" id="badge5010" title="HIPAA X12 005010X222A1 · pyx12 0 Errors">50</button>
-          </div>
-        </div>
-
-        <!-- Recessed Batch Selector Bar -->
-        <div class="batch-subbar soft-content">
-          <div class="batch-meta">
-            <span class="micro-label">Current batch</span>
-            <div class="batch-id-row">
-              <span class="batch-id" id="batchCode">NOV26_0</span>
-              <span class="batch-tag">SNF · PM&amp;R</span>
+      <section class="dashboard" id="dashboard">
+        <!-- Band 1: Main Bento Card -->
+        <article class="neu-card main-card">
+          <div class="main-header soft-content">
+            <div class="date-time-block">
+              <div class="date-big" id="liveDate">17/12</div>
+              <div class="time-big" id="liveTime">12:09 PM</div>
+            </div>
+            <div class="header-badges">
+              <button class="tiny-orb-badge" onclick="switchWorkbench('officeally')" title="Office Ally 330897513">OA</button>
+              <button class="tiny-orb-badge" onclick="switchWorkbench('assistant')" title="CY 2026/2027 5010A1">50</button>
             </div>
           </div>
-          <div class="subbar-btns">
-            <button class="round-icon-btn" id="btnMorphIcon" title="Melt &amp; Split Widgets">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-              </svg>
-            </button>
-            <button class="round-icon-btn" id="btnListIcon" title="Open 33-Chart Audit &amp; 2027 Rates">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="7" x2="20" y2="7"></line>
-                <line x1="4" y1="12" x2="16" y2="12"></line>
-                <line x1="4" y1="17" x2="12" y2="17"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
 
-        <!-- Main Card Body: Left Claim Dial + Right Dark Liquid Metaball Visualizer -->
-        <div class="main-body-grid soft-content">
-          <!-- Widget 1: Claim Scrub Progress Dial -->
-          <div class="dial-wrap">
-            <div class="dial-shell" id="dialShell" title="Click to advance / scrub claims">
-              <svg class="dial-svg" viewBox="0 0 180 180">
-                <circle class="dial-track" cx="90" cy="90" r="78" />
-                <circle class="dial-progress" id="dialArc" cx="90" cy="90" r="78"
-                  stroke-dasharray="490.09" stroke-dashoffset="267" />
-              </svg>
-              <div class="dial-ticks">
-                <span class="dial-tick t12"></span>
-                <span class="dial-tick t3"></span>
-                <span class="dial-tick t6"></span>
-                <span class="dial-tick t9"></span>
+          <div class="batch-subbar soft-content">
+            <div>
+              <div class="micro-label">Active batch</div>
+              <div class="batch-id-row">
+                <span class="batch-id" id="batchCode">NOV26_0</span>
+                <span class="batch-tag">SNF · PM&amp;R</span>
               </div>
-              <div class="dial-hand-pivot" id="dialPivot" style="transform: rotate(164deg);">
-                <div class="dial-hand-arm">
-                  <span class="dial-hand-tip"></span>
+            </div>
+            <div class="subbar-btns">
+              <button class="round-icon-btn" id="btnMorphIcon" title="Melt &amp; Split Widgets">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </button>
+              <button class="round-icon-btn" onclick="switchWorkbench('queue')" title="Open HITL Review Queue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="7" x2="20" y2="7"></line>
+                  <line x1="4" y1="12" x2="16" y2="12"></line>
+                  <line x1="4" y1="17" x2="12" y2="17"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="main-body-grid soft-content">
+            <div class="dial-wrap">
+              <div class="dial-shell" id="dialShell" title="Click to step clean claims">
+                <svg class="dial-svg" viewBox="0 0 180 180">
+                  <circle class="dial-track" cx="90" cy="90" r="78" />
+                  <circle class="dial-progress" id="dialArc" cx="90" cy="90" r="78" stroke-dasharray="490.09" stroke-dashoffset="267" />
+                </svg>
+                <div class="dial-ticks">
+                  <span class="dial-tick t12"></span><span class="dial-tick t3"></span>
+                  <span class="dial-tick t6"></span><span class="dial-tick t9"></span>
+                </div>
+                <div class="dial-hand-pivot" id="dialPivot" style="transform: rotate(164deg);">
+                  <div class="dial-hand-arm"><span class="dial-hand-tip"></span></div>
+                </div>
+                <div class="dial-center-cap"></div>
+                <div class="dial-readout">
+                  <div class="dial-value" id="dialValue">15:33</div>
+                  <div class="dial-sub" id="dialSub">$2,475 clean</div>
                 </div>
               </div>
-              <div class="dial-center-cap"></div>
-              <div class="dial-readout">
-                <div class="dial-value" id="dialValue">15:33</div>
-                <div class="dial-sub" id="dialSub">$2,475 clean</div>
+            </div>
+
+            <div class="visualizer-col">
+              <div class="dark-visualizer" id="darkVisualizer" title="Live EDI Metaball Telemetry">
+                <div class="viz-status-dot"></div>
+                <svg class="metaball-canvas" viewBox="0 0 140 130">
+                  <circle class="viz-blob" id="mb1" cx="68" cy="64" r="28" />
+                  <circle class="viz-blob" id="mb2" cx="92" cy="58" r="20" />
+                  <circle class="viz-blob" id="mb3" cx="48" cy="74" r="18" />
+                  <circle class="viz-blob" id="mb4" cx="76" cy="84" r="14" />
+                  <circle class="viz-blob" id="mb5" cx="42" cy="48" r="11" />
+                </svg>
+              </div>
+              <div class="viz-caption" id="vizCaption">Office Ally / 837P</div>
+              <div class="viz-controls">
+                <button class="viz-ctrl-btn" id="btnPrevChannel" title="Next Telemetry Channel">
+                  <svg viewBox="0 0 24 24"><path d="M15.5 5l-7 7 7 7V5z"/></svg>
+                </button>
+                <button class="viz-ctrl-btn" id="btnPlayPause" title="Pause / Resume">
+                  <svg id="iconPause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+                  <svg id="iconPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+                </button>
               </div>
             </div>
           </div>
+        </article>
 
-          <!-- Widget 2: Dark Liquid Metaball EDI Stream Visualizer -->
-          <div class="visualizer-col">
-            <div class="dark-visualizer" id="darkVisualizer" title="Click to toggle live EDI metaball stream">
-              <div class="viz-status-dot"></div>
-              <svg class="metaball-canvas" viewBox="0 0 140 130" id="metaballSvg">
-                <circle class="viz-blob" id="mb1" cx="68" cy="64" r="28" />
-                <circle class="viz-blob" id="mb2" cx="92" cy="58" r="20" />
-                <circle class="viz-blob" id="mb3" cx="48" cy="74" r="18" />
-                <circle class="viz-blob" id="mb4" cx="76" cy="84" r="14" />
-                <circle class="viz-blob" id="mb5" cx="42" cy="48" r="11" />
-              </svg>
-            </div>
-            <div class="viz-caption" id="vizCaption">Office Ally / 837P</div>
-            <div class="viz-controls">
-              <button class="viz-ctrl-btn" id="btnPrevChannel" title="Switch Telemetry Channel">
-                <svg viewBox="0 0 24 24"><path d="M15.5 5l-7 7 7 7V5z"/></svg>
-              </button>
-              <button class="viz-ctrl-btn" id="btnPlayPause" title="Play / Pause EDI Stream">
-                <svg id="iconPause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
-                <svg id="iconPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
-              </button>
-            </div>
-          </div>
+        <!-- Band 2: Action Bar -->
+        <div class="neu-card action-bar-card">
+          <button class="primary-action-pill is-active soft-content" id="btnPrimaryAction">
+            <span class="pill-dot"></span>
+            <span id="primaryActionText">scrubbing · 5010A1 clean</span>
+          </button>
+          <button class="plus-orb-btn soft-content" onclick="switchWorkbench('intake')" title="New Claim Intake">+</button>
         </div>
-      </article>
 
-      <!-- BAND 2: MIDDLE ACTION BAR -->
-      <div class="neu-card action-bar-card">
-        <button class="primary-action-pill is-active soft-content" id="btnPrimaryAction">
-          <span class="pill-dot"></span>
-          <span id="primaryActionText">scrubbing · 5010A1 clean</span>
-        </button>
-        <button class="plus-orb-btn soft-content" id="btnQuickCheck" title="Quick CPT / ICD-10 / 2027 Code Check">+</button>
-      </div>
+        <!-- Band 3: 3-Column Row -->
+        <div class="bottom-grid">
+          <article class="neu-card liquid-slider-card">
+            <div class="slider-head soft-content">
+              <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
+              </svg>
+              <div class="slider-pct" id="sliderPct">70%</div>
+              <div class="slider-label" id="sliderSub">clean yield</div>
+            </div>
+            <div class="slider-trough soft-content" id="sliderTrough" title="Drag to simulate clean-claim yield">
+              <div class="slider-liquid" id="sliderLiquid" style="height: 70%;"></div>
+            </div>
+          </article>
 
-      <!-- BAND 3: BOTTOM 3-COLUMN WIDGET ROW -->
-      <div class="bottom-grid">
-        <!-- Widget 3 (Col 1): Interactive Vertical Liquid Yield Slider -->
-        <article class="neu-card liquid-slider-card">
-          <div class="slider-head soft-content">
-            <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
-            </svg>
-            <div class="slider-pct" id="sliderPct">70%</div>
-            <div class="slider-label" id="sliderSub">clean yield</div>
-          </div>
-          <div class="slider-trough soft-content" id="sliderTrough" title="Drag or click to simulate clean-claim yield">
-            <div class="slider-liquid" id="sliderLiquid" style="height: 70%;"></div>
-          </div>
-        </article>
-
-        <!-- Widget 4 (Col 2): Compliance Pulse Orb -->
-        <article class="neu-card orb-card" id="orbCard" title="Click to cycle compliance verification gate">
-          <div class="soft-content">
-            <div class="orb-title">Scrub</div>
-            <div class="orb-sub">2026 · 2027 · 5010</div>
-          </div>
-          <div class="orb-ring-well soft-content">
-            <div class="orb-inner-halo"></div>
-            <div class="orb-core"></div>
-          </div>
-          <div class="soft-content">
-            <div class="orb-phase" id="orbPhase">verify</div>
-            <div class="orb-cycle" id="orbCycle">gate 3 of 6 · pyx12</div>
-          </div>
-        </article>
-
-        <!-- Col 3: Stacked Gooey Toggle + Clean Claims Ring -->
-        <div class="right-stack">
-          <!-- Widget 5: Strict HIPAA / QMB Gate Gooey Toggle -->
-          <article class="neu-card toggle-card">
+          <article class="neu-card orb-card" id="orbCard" title="Click to pause/resume compliance orb">
             <div class="soft-content">
-              <div class="toggle-title">Strict gate</div>
-              <div class="toggle-sub" id="toggleSub">QMB · 09102</div>
+              <div class="orb-title">Scrub</div>
+              <div class="orb-sub">2026 · 2027 · 5010</div>
             </div>
-            <button class="gooey-switch is-on soft-content" id="strictToggle" role="switch" aria-checked="true" aria-label="Toggle Strict HIPAA and QMB Claim Gate">
-              <span class="gooey-switch-fill"></span>
-              <span class="gooey-thumb"></span>
-            </button>
+            <div class="orb-ring-well soft-content">
+              <div class="orb-inner-halo"></div>
+              <div class="orb-core"></div>
+            </div>
+            <div class="soft-content">
+              <div class="orb-phase" id="orbPhase">verify</div>
+              <div class="orb-cycle" id="orbCycle">gate 3 of 6 · pyx12</div>
+            </div>
           </article>
 
-          <!-- Widget 6: Clean Claims Gauge Ring -->
-          <article class="neu-card streak-card" id="streakCard" title="Click to preview unlocked count after biller confirmations">
-            <div class="ring-gauge soft-content">
-              <svg class="ring-svg" viewBox="0 0 84 84">
-                <circle class="ring-arc" id="streakArc" cx="42" cy="42" r="35"
-                  stroke-dasharray="219.91" stroke-dashoffset="55" />
-              </svg>
-              <div class="ring-inner-disk" id="streakCount">15</div>
-            </div>
-            <div class="streak-label soft-content" id="streakLabel">clean claims</div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
+          <div class="right-stack">
+            <article class="neu-card toggle-card">
+              <div class="soft-content">
+                <div class="toggle-title">Strict gate</div>
+                <div class="toggle-sub" id="toggleSub">QMB · 09102</div>
+              </div>
+              <button class="gooey-switch is-on soft-content" id="strictToggle" role="switch" aria-checked="true" aria-label="Toggle Strict Claim Gate">
+                <span class="gooey-switch-fill"></span>
+                <span class="gooey-thumb"></span>
+              </button>
+            </article>
 
-  <!-- Quiet Bottom Status Pill -->
-  <footer class="status-footnote">
-    <span><strong>CY 2027 CF:</strong> $32.6286 <span class="status-accent">(-2.31%)</span></span>
-    <span><strong>pyx12:</strong> 0 errors · <strong>Tests:</strong> 91/91</span>
-  </footer>
+            <article class="neu-card streak-card" id="streakCard" title="Click to preview unlocked count">
+              <div class="ring-gauge soft-content">
+                <svg class="ring-svg" viewBox="0 0 84 84">
+                  <circle class="ring-arc" id="streakArc" cx="42" cy="42" r="35" stroke-dasharray="219.91" stroke-dashoffset="55" />
+                </svg>
+                <div class="ring-inner-disk" id="streakCount">15</div>
+              </div>
+              <div class="streak-label soft-content" id="streakLabel">clean claims</div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </aside>
 
-  <!-- Slide-Over Soft-UI Inspector Drawer (Batch + 2027 MPFS + Live Code Check) -->
-  <aside class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div class="drawer-title">MedBill AI · Live Inspector</div>
-        <button class="round-icon-btn" id="btnCloseDrawer" title="Close">✕</button>
-      </div>
+    <!-- RIGHT COLUMN: FULL-APP LIVE WORKBENCH -->
+    <main class="workbench">
+      <!-- Pill Tab Navigation -->
+      <nav class="wb-tabs-bar" aria-label="Application Modules">
+        <button class="wb-tab-btn active" data-tab="intake" onclick="switchWorkbench('intake')">🩺 Scrub Claim</button>
+        <button class="wb-tab-btn" data-tab="queue" onclick="switchWorkbench('queue')">🛡️ HITL Queue <span class="wb-badge" id="queueCountBadge">0</span></button>
+        <button class="wb-tab-btn" data-tab="assistant" onclick="switchWorkbench('assistant')">🧠 AI Coder &amp; 2027</button>
+        <button class="wb-tab-btn" data-tab="officeally" onclick="switchWorkbench('officeally')">📡 Office Ally &amp; Freefall</button>
+        <button class="wb-tab-btn" data-tab="era" onclick="switchWorkbench('era')">💵 835 ERA &amp; Appeals</button>
+        <button class="wb-tab-btn" data-tab="crm" onclick="switchWorkbench('crm')">🚀 CRM &amp; ROI</button>
+      </nav>
 
-      <!-- Optional Live Backend API Connection -->
-      <div class="drawer-section">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <h3>Live Backend Connection</h3>
-          <span class="badge-hold" id="apiConnBadge">PUBLIC PREVIEW</span>
+      <!-- TAB 1: NEW CLAIM / ENCOUNTER SCRUB -->
+      <section class="wb-card wb-panel active" id="panel-intake">
+        <div class="wb-head">
+          <div>
+            <h1 class="wb-title">Autonomous Encounter Intake &amp; 8-Tier Scrub</h1>
+            <p class="wb-desc">Runs real clinical NLP coding, ICD-10-CM/CPT/Modifier assignment, NCCI/FCSO LCD scrutiny, and X12 5010A1 837P generation.</p>
+          </div>
+          <div class="preset-row">
+            <button class="mini-pill-btn" onclick="loadIntakePreset('snf')">SNF Consult (99305)</button>
+            <button class="mini-pill-btn" onclick="loadIntakePreset('office')">Office + Injection (-25)</button>
+            <button class="mini-pill-btn" onclick="loadIntakePreset('hold')">Trigger HITL Hold</button>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <input class="soft-input" id="inApiKey" type="password" placeholder="Optional X-API-Key for live /api/v1/* sync" style="flex:1;" />
-          <button class="mini-pill-btn" id="btnConnectApi">Connect</button>
-        </div>
-        <div id="liveApiMeta" style="font-size:10.5px;color:var(--ink-secondary);">
-          Connected routes: <code>/api/v1/assistant/code-check</code>, <code>/api/v1/compliance/mpfs-rates</code>, <code>/api/v1/office-ally/freefall/status</code>.
-        </div>
-      </div>
 
-      <!-- 2026 vs 2027 CMS MPFS Rates -->
-      <div class="drawer-section">
-        <h3>CMS MPFS 2026 → 2027 Standards</h3>
-        <div class="rate-grid">
-          <div class="rate-tile">
-            <div class="lbl">CY 2027 Non-QP CF</div>
-            <div class="val">$32.6286</div>
-            <div class="delta">-2.31% vs $33.4009</div>
-          </div>
-          <div class="rate-tile">
-            <div class="lbl">99305 SNF (POS 31/32)</div>
-            <div class="val">$116.82 / $137.69</div>
-            <div class="delta">Billed $165 · No -AI</div>
-          </div>
-          <div class="rate-tile">
-            <div class="lbl">G2211 → CY 2027</div>
-            <div class="val">Mod -B1 / -B2</div>
-            <div class="delta">+16% / +32% (No SNF)</div>
-          </div>
-          <div class="rate-tile">
-            <div class="lbl">FY 2027 ICD-10-CM</div>
-            <div class="val">74,879 Leaf</div>
-            <div class="delta">+190 New · Oct 1, 2026</div>
-          </div>
+        <div class="form-grid-3">
+          <div class="field"><label>Encounter / PCN</label><input class="soft-input" id="encId" value="ENC-LIQUID-001" /></div>
+          <div class="field"><label>Date of Service</label><input class="soft-input" id="encDos" value="2026-10-19" /></div>
+          <div class="field"><label>Patient Name (First / Last)</label><input class="soft-input" id="encPatName" value="CAROL BRATTON-LYNCH" /></div>
         </div>
-      </div>
 
-      <!-- Zero-Hallucination Interactive Code Check -->
-      <div class="drawer-section">
-        <h3>Zero-Hallucination Code &amp; POS Gate</h3>
-        <div class="soft-input-row">
-          <input class="soft-input" id="inCpt" value="99305" placeholder="CPT" />
-          <input class="soft-input" id="inIcd" value="M16.12" placeholder="ICD-10" />
-          <input class="soft-input" id="inPos" value="31" placeholder="POS" />
+        <div class="form-grid-3">
+          <div class="field"><label>Medicare MBI (11-Char)</label><input class="soft-input" id="encMbi" value="2R47DQ7TT56" /></div>
+          <div class="field"><label>Provider / Type / NPI</label><input class="soft-input" id="encProv" value="Dr. Nasser Eftekhari MD | MD | 1356442776" /></div>
+          <div class="field"><label>Payer / ID</label><input class="soft-input" id="encPayer" value="First Coast Medicare Part B FL | 09102" /></div>
         </div>
-        <button class="mini-pill-btn active" id="btnRunCodeCheck" style="justify-content:center; padding:10px;">
-          Verify Against 2026/2027 Rules
-        </button>
-        <div class="code-check-out" id="codeCheckOut">
-          <strong>VERIFIED:</strong> CPT <code>99305</code> (Initial NF Consult, Moderate MDM, ≥35m, no Modifier -AI) is compatible with POS <code>31</code> (SNF Part A) and billable leaf <code>M16.12</code> (Left hip OA). Loop 2310C Facility NPI + Box 18 DTP*435 required.
-        </div>
-      </div>
 
-      <!-- Real Batch NOV26_0 Preview -->
-      <div class="drawer-section">
-        <h3>Batch NOV26_0 Reconciliation (33 Charts)</h3>
-        <div class="claim-list">
-          <div class="claim-row">
-            <div><div class="name">15 Traditional Medicare Part B</div><div class="meta">CPT 99305 · Taxonomy 208100000X · pyx12 Clean</div></div>
-            <span class="badge-clean">$2,475</span>
+        <div class="field">
+          <label>Clinical Consultation / Progress Note</label>
+          <textarea class="soft-textarea" id="encNote">Rehab. Medicine Consultation Report — Glades West Rehabilitation and Nursing Center (POS 31).
+Patient seen for rehab. medicine evaluation and treatment courtesy of Dr. Vidor-Dazil.
+Chief Complaint: Generalized muscle weakness and functional decline following hospital stay.
+Assessment & Plan:
+1. Generalized muscle weakness (M62.81) — initiate daily skilled PT/OT gait training.
+2. Essential hypertension (I10) — continue antihypertensive regimen.
+3. Hyperlipidemia (E78.5) — continue statin.
+4. Osteoarthritis of left hip (M16.12) — conservative joint protection.
+Total time spent on date of service: 38 minutes.</textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="mini-pill-btn active" id="btnRunEncounter" style="padding:11px 22px;font-size:13px;">⚡ Process &amp; Scrub Claim Live</button>
+          <button class="mini-pill-btn" id="btnSend837ToPreflight" style="display:none;">Send Generated .837 to Office Ally Pre-Flight →</button>
+        </div>
+
+        <div id="intakeResultBox" class="soft-well-box" style="display:none;"></div>
+        <pre id="intakeEdiBox" class="soft-pre" style="display:none;"></pre>
+      </section>
+
+      <!-- TAB 2: HITL REVIEW QUEUE & CLAIM LEDGER -->
+      <section class="wb-card wb-panel" id="panel-queue">
+        <div class="wb-head">
+          <div>
+            <h2 class="wb-title">HITL Review Queue &amp; Claim Aging Ledger</h2>
+            <p class="wb-desc">Inspect flagged claims held by the 8-tier scrutinizer, approve &amp; transmit clean overrides, and poll Office Ally 999/277CA/835 acknowledgments.</p>
           </div>
-          <div class="claim-row">
-            <div><div class="name">2 QMB Dual-Eligible Shields</div><div class="meta">SSA § 1902(n)(3)(B) · DO NOT BALANCE BILL</div></div>
-            <span class="badge-clean">SHIELDED</span>
-          </div>
-          <div class="claim-row">
-            <div><div class="name">5 PDF Filename Spelling Holds</div><div class="meta">1-Click Biller Confirmation (+$825)</div></div>
-            <span class="badge-hold">HOLD</span>
-          </div>
-          <div class="claim-row">
-            <div><div class="name">3 Box 5 Street Address Holds</div><div class="meta">USPS Verification (+$495)</div></div>
-            <span class="badge-hold">HOLD</span>
-          </div>
-          <div class="claim-row">
-            <div><div class="name">8 Medicare Advantage + 1 Part A Only</div><div class="meta">Blocked from FCSO 09102 (CARC 24/109 prevented)</div></div>
-            <span class="badge-hold">BLOCKED</span>
+          <div class="action-row">
+            <button class="mini-pill-btn active" onclick="loadReviewQueueAndLedger()">↻ Refresh Live Queue</button>
+            <button class="mini-pill-btn" onclick="pollOAAcks()">📡 Poll 999 / 277CA</button>
           </div>
         </div>
-      </div>
-    </div>
-  </aside>
+
+        <div class="kpi-strip" id="ledgerKpis">
+          <div class="kpi-tile"><div class="lbl">Pending HITL</div><div class="val" id="kpiPending">0</div><div class="sub">Requires biller review</div></div>
+          <div class="kpi-tile"><div class="lbl">Aging Worklist</div><div class="val" id="kpiAging">0</div><div class="sub">Tracked in SQLite ledger</div></div>
+          <div class="kpi-tile"><div class="lbl">Batch NOV26_0</div><div class="val">15 / 33</div><div class="sub">$2,475 clean · 0 pyx12 err</div></div>
+          <div class="kpi-tile"><div class="lbl">QMB Protected</div><div class="val">2</div><div class="sub">SSA § 1902(n)(3)(B)</div></div>
+        </div>
+
+        <div class="list-stack" id="queueList">
+          <div class="soft-well-box">Click <strong>Refresh Live Queue</strong> (after connecting your API key) or trigger a HITL Hold in Tab 1 to test live approval.</div>
+        </div>
+        <pre id="ackPollOut" class="soft-pre" style="display:none;"></pre>
+      </section>
+
+      <!-- TAB 3: AI CODER & 2026/2027 STANDARDS ASSISTANT -->
+      <section class="wb-card wb-panel" id="panel-assistant">
+        <div class="wb-head">
+          <div>
+            <h2 class="wb-title">Zero-Hallucination AI Coder &amp; 2026/2027 MPFS Rates</h2>
+            <p class="wb-desc">Deterministic AMA CPT, FY2027 ICD-10-CM, FDA 11-digit NDC, CMS/FCSO Medicare, and FL Medicaid/QMB verification with statutory citations.</p>
+          </div>
+          <button class="mini-pill-btn" onclick="loadLiveMpfsRates()">↻ Load Live 2026/2027 MPFS</button>
+        </div>
+
+        <div class="kpi-strip" id="mpfsStrip">
+          <div class="kpi-tile"><div class="lbl">CY 2026 Non-QP CF</div><div class="val">$33.4009</div><div class="sub">QP: $33.5675</div></div>
+          <div class="kpi-tile"><div class="lbl">CY 2027 Non-QP CF</div><div class="val">$32.6286</div><div class="sub">-2.31% (CMS-1848-F)</div></div>
+          <div class="kpi-tile"><div class="lbl">99305 SNF (2027)</div><div class="val">$116.82</div><div class="sub">POS 32 NF: $137.69</div></div>
+          <div class="kpi-tile"><div class="lbl">G2211 → CY 2027</div><div class="val">-B1 / -B2</div><div class="sub">+16% / +32% (No SNF)</div></div>
+        </div>
+
+        <!-- Pre-Submission Code Checker -->
+        <div class="form-grid-3">
+          <div class="field"><label>CPT / HCPCS</label><input class="soft-input" id="chkCpt" value="99305" /></div>
+          <div class="field"><label>ICD-10-CM (comma-sep)</label><input class="soft-input" id="chkIcd" value="M16.12, I10" /></div>
+          <div class="field"><label>POS / Payer</label><input class="soft-input" id="chkPos" value="31" /></div>
+        </div>
+        <div class="action-row">
+          <button class="mini-pill-btn active" onclick="runLiveCodeCheck()">✓ Run Live Code Check</button>
+          <button class="mini-pill-btn" onclick="document.getElementById('chkCpt').value='J1100';document.getElementById('chkIcd').value='M54.5';document.getElementById('chkPos').value='11';runLiveCodeCheck();">Test J-Code + Non-Billable M54.5</button>
+          <button class="mini-pill-btn" onclick="document.getElementById('chkCpt').value='99305,G2211';document.getElementById('chkIcd').value='I10';document.getElementById('chkPos').value='31';runLiveCodeCheck();">Test G2211 on SNF Block</button>
+        </div>
+        <div class="soft-well-box" id="codeCheckResult">Run a code check above to test live CMS/AMA/FDA validation.</div>
+
+        <!-- Standards Q&A -->
+        <div class="field">
+          <label>Ask Standards Assistant (Citations Required · Refuses to Hallucinate)</label>
+          <div style="display:flex;gap:8px;">
+            <input class="soft-input" id="askQuery" value="What are the 2027 Medicare updates for G2211, Modifier B1, RPM, and G0572?" />
+            <button class="mini-pill-btn active" onclick="runLiveAssistantAsk()" style="white-space:nowrap;">Ask AI</button>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button class="mini-pill-btn" onclick="document.getElementById('askQuery').value='Can we balance bill a QMB Medicaid patient in Florida?';runLiveAssistantAsk();">QMB Balance Billing</button>
+          <button class="mini-pill-btn" onclick="document.getElementById('askQuery').value='What is the exact commercial fee schedule dollar amount for CPT 99999?';runLiveAssistantAsk();">Test Anti-Hallucination Guard</button>
+        </div>
+        <div class="soft-well-box" id="askResult" style="display:none;"></div>
+      </section>
+
+      <!-- TAB 4: OFFICE ALLY 5010A1 PRE-FLIGHT, 270/271 & FREEFALL -->
+      <section class="wb-card wb-panel" id="panel-officeally">
+        <div class="wb-head">
+          <div>
+            <h2 class="wb-title">Office Ally 5010A1 Pre-Flight, 270/271 &amp; Freefall Bridge</h2>
+            <p class="wb-desc">Validate any X12 837P file against all 8 Office Ally Companion Guide suites + pyx12, check 270/271 eligibility, and monitor HIPAA-safe Freefall status.</p>
+          </div>
+          <div class="action-row">
+            <button class="mini-pill-btn active" onclick="checkFreefallStatus()">↻ Freefall Readiness</button>
+            <button class="mini-pill-btn" onclick="runLiveEligibility()">Test 270/271 Eligibility</button>
+          </div>
+        </div>
+
+        <div class="soft-well-box" id="freefallBox">Click <strong>Freefall Readiness</strong> to inspect local Windows screen agent + Ollama HIPAA guard status.</div>
+
+        <div class="field">
+          <label>X12 837P (005010X222A1) EDI Payload for Pre-Flight Audit</label>
+          <textarea class="soft-textarea" id="oaEdiInput" placeholder="Generate an 837P in Tab 1 (Scrub Claim) and click 'Send Generated .837 to Office Ally Pre-Flight', or paste raw ISA*...~ EDI text here..."></textarea>
+        </div>
+        <div class="action-row">
+          <button class="mini-pill-btn active" onclick="runOAPreflight()">🔍 Run 8-Suite Office Ally + pyx12 Pre-Flight</button>
+        </div>
+        <pre class="soft-pre" id="oaPreflightOut" style="display:none;"></pre>
+      </section>
+
+      <!-- TAB 5: 835 ERA REMITTANCE & DENIAL APPEALS -->
+      <section class="wb-card wb-panel" id="panel-era">
+        <div class="wb-head">
+          <div>
+            <h2 class="wb-title">835 ERA Remittance Parser &amp; Automated Appeals</h2>
+            <p class="wb-desc">Ingests ANSI X12 835 Electronic Remittance Advice, reconciles Claim Ledger balances, and drafts clinical denial appeal letters.</p>
+          </div>
+          <button class="mini-pill-btn" onclick="loadSample835()">Load Sample 835 ERA (w/ CO-97 Denial)</button>
+        </div>
+
+        <div class="field">
+          <label>Raw X12 835 ERA Payload</label>
+          <textarea class="soft-textarea" id="eraInput" placeholder="Click 'Load Sample 835 ERA' or paste an 835 remittance file..."></textarea>
+        </div>
+        <div class="action-row">
+          <button class="mini-pill-btn active" onclick="runEraIngest()">💵 Parse 835 &amp; Generate Appeals</button>
+        </div>
+        <pre class="soft-pre" id="eraOut" style="display:none;"></pre>
+      </section>
+
+      <!-- TAB 6: NPPES CLINIC CRM & ROI CALCULATOR -->
+      <section class="wb-card wb-panel" id="panel-crm">
+        <div class="wb-head">
+          <div>
+            <h2 class="wb-title">NPPES Clinic Lead Scraper &amp; Revenue Recovery ROI</h2>
+            <p class="wb-desc">Scrape real Florida medical practices live from the U.S. CMS NPPES Registry and model annual billing recovery ROI.</p>
+          </div>
+          <button class="mini-pill-btn active" onclick="loadCrmLeads()">↻ Load CRM Leads</button>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field"><label>Monthly Claims</label><input class="soft-input" id="roiClaims" type="number" value="750" /></div>
+          <div class="field"><label>Avg Claim ($)</label><input class="soft-input" id="roiAvg" type="number" value="195" /></div>
+          <div class="field"><label>Current Denial Rate (%)</label><input class="soft-input" id="roiDenial" type="number" value="12" /></div>
+        </div>
+        <div class="action-row">
+          <button class="mini-pill-btn active" onclick="runRoiCalc()">📊 Calculate Revenue Recovery ROI</button>
+          <button class="mini-pill-btn" onclick="scrapeLiveLeads()">🔎 Scrape Live Miami PM&amp;R Clinics (NPPES)</button>
+        </div>
+        <div class="soft-well-box" id="roiOut" style="display:none;"></div>
+        <div class="list-stack" id="crmList"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    // ── 1. Live Clock & Date ─────────────────────────────────────────────────
+    // ── Global Auth & Fetch Helper ───────────────────────────────────────────
+    const globalApiInput = document.getElementById("globalApiKey");
+    const globalConnChip = document.getElementById("globalConnChip");
+    let API_KEY = new URLSearchParams(window.location.search).get("api_key") || sessionStorage.getItem("medbill_api_key") || "";
+
+    function authHeaders() {
+      const k = globalApiInput.value.trim() || API_KEY;
+      return { "Content-Type": "application/json", ...(k ? { "X-API-Key": k } : {}) };
+    }
+
+    async function apiFetch(url, opts = {}) {
+      const resp = await fetch(url, { ...opts, headers: { ...authHeaders(), ...(opts.headers || {}) } });
+      const text = await resp.text();
+      let data;
+      try { data = JSON.parse(text); } catch { data = { raw: text }; }
+      if (!resp.ok) {
+        const msg = Array.isArray(data.detail)
+          ? data.detail.map(d => `${(d.loc || []).slice(-1)[0] || "field"}: ${d.msg}`).join("; ")
+          : (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || `HTTP ${resp.status}`));
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    async function connectLiveKey(key) {
+      if (!key) return;
+      API_KEY = key.trim();
+      globalApiInput.value = API_KEY;
+      sessionStorage.setItem("medbill_api_key", API_KEY);
+      globalConnChip.textContent = "CONNECTING...";
+      try {
+        await apiFetch("/api/v1/compliance/mpfs-rates");
+        globalConnChip.className = "status-chip live";
+        globalConnChip.textContent = "LIVE API CONNECTED";
+        loadReviewQueueAndLedger();
+      } catch (e) {
+        globalConnChip.className = "status-chip";
+        globalConnChip.textContent = `AUTH ERR (${e.message})`;
+      }
+    }
+
+    document.getElementById("btnConnectGlobal").addEventListener("click", () => connectLiveKey(globalApiInput.value));
+    if (API_KEY) connectLiveKey(API_KEY);
+
+    // ── Workbench Tab Switcher ───────────────────────────────────────────────
+    function switchWorkbench(tab) {
+      document.querySelectorAll(".wb-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".wb-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+    }
+
+    // ── Left Companion: Live Clock, Metaballs, Dial, Slider, Orb, Toggle, Morph ──
     function updateClock() {
       const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      document.getElementById("liveDate").textContent = `${dd}/${mm}`;
+      document.getElementById("liveDate").textContent = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")}`;
       let hrs = now.getHours();
       const ampm = hrs >= 12 ? "PM" : "AM";
-      hrs = hrs % 12 || 12;
-      const mins = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("liveTime").textContent = `${hrs}:${mins} ${ampm}`;
+      document.getElementById("liveTime").textContent = `${hrs % 12 || 12}:${String(now.getMinutes()).padStart(2,"0")} ${ampm}`;
     }
-    updateClock();
-    setInterval(updateClock, 15000);
+    updateClock(); setInterval(updateClock, 15000);
 
-    // ── 2. Organic Liquid Metaball Animation (Dark Visualizer) ───────────────
     const blobs = [
       { el: document.getElementById("mb1"), bx: 68, by: 64, rx: 14, ry: 12, sp: 1.0, ph: 0 },
       { el: document.getElementById("mb2"), bx: 88, by: 54, rx: 18, ry: 16, sp: 1.35, ph: 1.2 },
@@ -1649,132 +1161,77 @@
       { el: document.getElementById("mb4"), bx: 78, by: 82, rx: 22, ry: 15, sp: 1.6, ph: 4.1 },
       { el: document.getElementById("mb5"), bx: 44, by: 48, rx: 19, ry: 18, sp: 1.45, ph: 5.2 },
     ];
-    let vizPlaying = true;
-    let t = 0;
+    let vizPlaying = true, scrubActive = true, strictOn = true, cleanCount = 15, totalCharts = 33, t = 0;
 
     function animateMetaballs() {
       if (vizPlaying) {
         t += scrubActive ? 0.028 : 0.015;
         blobs.forEach((b, i) => {
-          const x = b.bx + Math.sin(t * b.sp + b.ph) * b.rx;
-          const y = b.by + Math.cos(t * (b.sp * 0.85) + b.ph) * b.ry;
-          const rBase = [27, 19, 17, 13, 10][i];
-          const r = rBase + Math.sin(t * 1.4 + i) * 2.4;
-          b.el.setAttribute("cx", x.toFixed(1));
-          b.el.setAttribute("cy", y.toFixed(1));
-          b.el.setAttribute("r", r.toFixed(1));
+          b.el.setAttribute("cx", (b.bx + Math.sin(t * b.sp + b.ph) * b.rx).toFixed(1));
+          b.el.setAttribute("cy", (b.by + Math.cos(t * b.sp * 0.85 + b.ph) * b.ry).toFixed(1));
+          b.el.setAttribute("r", ([27,19,17,13,10][i] + Math.sin(t * 1.4 + i) * 2.4).toFixed(1));
         });
       }
       requestAnimationFrame(animateMetaballs);
     }
 
-    // ── 3. Telemetry Channel Switcher & Play/Pause ───────────────────────────
-    const channels = [
-      "Office Ally / 837P",
-      "CMS MPFS / CY 2027",
-      "pyx12 / 5010A1 OK",
-      "FCSO FL / 09102",
-    ];
+    const channels = ["Office Ally / 837P", "CMS MPFS / CY 2027", "pyx12 / 5010A1 OK", "FCSO FL / 09102"];
     let channelIdx = 0;
-    const vizCaption = document.getElementById("vizCaption");
-    const iconPause = document.getElementById("iconPause");
-    const iconPlay = document.getElementById("iconPlay");
-
     document.getElementById("btnPrevChannel").addEventListener("click", () => {
       channelIdx = (channelIdx + 1) % channels.length;
-      vizCaption.textContent = channels[channelIdx];
+      document.getElementById("vizCaption").textContent = channels[channelIdx];
     });
-
     function toggleVizPlay() {
       vizPlaying = !vizPlaying;
-      iconPause.style.display = vizPlaying ? "block" : "none";
-      iconPlay.style.display = vizPlaying ? "none" : "block";
+      document.getElementById("iconPause").style.display = vizPlaying ? "block" : "none";
+      document.getElementById("iconPlay").style.display = vizPlaying ? "none" : "block";
     }
     document.getElementById("btnPlayPause").addEventListener("click", toggleVizPlay);
     document.getElementById("darkVisualizer").addEventListener("click", toggleVizPlay);
 
-    // ── 4. Dial Sweep + Active Scrub CTA ─────────────────────────────────────
-    let scrubActive = true;
-    let cleanCount = 15;
-    const totalCharts = 33;
-    const dialArc = document.getElementById("dialArc");
-    const dialPivot = document.getElementById("dialPivot");
-    const dialValue = document.getElementById("dialValue");
-    const dialSub = document.getElementById("dialSub");
-    const btnPrimary = document.getElementById("btnPrimaryAction");
-    const primaryText = document.getElementById("primaryActionText");
-    const streakCount = document.getElementById("streakCount");
-    const streakArc = document.getElementById("streakArc");
-    const streakLabel = document.getElementById("streakLabel");
-
     function renderDial(count) {
       const frac = Math.min(1, Math.max(0, count / totalCharts));
-      const circum = 490.09;
-      dialArc.style.strokeDashoffset = (circum * (1 - frac)).toFixed(2);
-      dialPivot.style.transform = `rotate(${(frac * 360).toFixed(1)}deg)`;
-      dialValue.textContent = `${String(count).padStart(2, "0")}:${totalCharts}`;
-      dialSub.textContent = `$${(count * 165).toLocaleString()} clean`;
-
-      const ringCircum = 219.91;
-      streakArc.style.strokeDashoffset = (ringCircum * (1 - Math.min(1, count / 23))).toFixed(2);
-      streakCount.textContent = count;
+      document.getElementById("dialArc").style.strokeDashoffset = (490.09 * (1 - frac)).toFixed(2);
+      document.getElementById("dialPivot").style.transform = `rotate(${(frac * 360).toFixed(1)}deg)`;
+      document.getElementById("dialValue").textContent = `${String(count).padStart(2,"0")}:${totalCharts}`;
+      document.getElementById("dialSub").textContent = `$${(count * 165).toLocaleString()} clean`;
+      document.getElementById("streakArc").style.strokeDashoffset = (219.91 * (1 - Math.min(1, count / 23))).toFixed(2);
+      document.getElementById("streakCount").textContent = count;
     }
 
     let scrubTimer = null;
     function setScrubState(active) {
       scrubActive = active;
-      btnPrimary.classList.toggle("is-active", active);
-      primaryText.textContent = active ? "scrubbing · 5010A1 clean" : "✦ run claim scrub";
+      document.getElementById("btnPrimaryAction").classList.toggle("is-active", active);
+      document.getElementById("primaryActionText").textContent = active ? "scrubbing · 5010A1 clean" : "✦ run claim scrub";
       if (scrubTimer) clearInterval(scrubTimer);
       if (active) {
-        let cur = 0;
-        const target = strictOn ? 15 : 23;
+        let cur = 0, target = strictOn ? 15 : 23;
         renderDial(0);
         scrubTimer = setInterval(() => {
-          cur += 1;
-          renderDial(cur);
-          if (cur >= target) {
-            clearInterval(scrubTimer);
-            cleanCount = target;
-          }
-        }, 55);
+          cur += 1; renderDial(cur);
+          if (cur >= target) { clearInterval(scrubTimer); cleanCount = target; }
+        }, 50);
       }
     }
+    document.getElementById("btnPrimaryAction").addEventListener("click", () => setScrubState(!scrubActive));
+    document.getElementById("dialShell").addEventListener("click", () => { cleanCount = cleanCount >= 23 ? 15 : cleanCount + 1; renderDial(cleanCount); });
 
-    btnPrimary.addEventListener("click", () => setScrubState(!scrubActive));
-    document.getElementById("dialShell").addEventListener("click", () => {
-      cleanCount = cleanCount >= 23 ? 15 : cleanCount + 1;
-      renderDial(cleanCount);
-    });
-
-    // ── 5. Interactive Vertical Liquid Slider (Clean Claim Yield) ────────────
+    // Liquid Slider Drag
     const sliderTrough = document.getElementById("sliderTrough");
-    const sliderLiquid = document.getElementById("sliderLiquid");
-    const sliderPct = document.getElementById("sliderPct");
-    const sliderSub = document.getElementById("sliderSub");
     let draggingSlider = false;
-
     function updateSliderFromY(clientY) {
       const rect = sliderTrough.getBoundingClientRect();
-      let ratio = 1 - (clientY - rect.top) / rect.height;
-      ratio = Math.max(0.18, Math.min(0.98, ratio));
-      const pct = Math.round(ratio * 100);
-      sliderLiquid.style.height = `${pct}%`;
-      sliderPct.textContent = `${pct}%`;
-      sliderSub.textContent = pct >= 85 ? "post-override" : "clean yield";
+      const pct = Math.round(Math.max(0.18, Math.min(0.98, 1 - (clientY - rect.top) / rect.height)) * 100);
+      document.getElementById("sliderLiquid").style.height = `${pct}%`;
+      document.getElementById("sliderPct").textContent = `${pct}%`;
+      document.getElementById("sliderSub").textContent = pct >= 85 ? "post-override" : "clean yield";
     }
-
-    sliderTrough.addEventListener("pointerdown", (e) => {
-      draggingSlider = true;
-      sliderTrough.setPointerCapture(e.pointerId);
-      updateSliderFromY(e.clientY);
-    });
-    sliderTrough.addEventListener("pointermove", (e) => {
-      if (draggingSlider) updateSliderFromY(e.clientY);
-    });
+    sliderTrough.addEventListener("pointerdown", (e) => { draggingSlider = true; sliderTrough.setPointerCapture(e.pointerId); updateSliderFromY(e.clientY); });
+    sliderTrough.addEventListener("pointermove", (e) => { if (draggingSlider) updateSliderFromY(e.clientY); });
     sliderTrough.addEventListener("pointerup", () => { draggingSlider = false; });
 
-    // ── 6. Compliance Pulse Orb Phases ───────────────────────────────────────
+    // Compliance Pulse Orb
     const gates = [
       { phase: "verify", label: "gate 1 of 6 · MBI" },
       { phase: "cleared", label: "gate 2 of 6 · ICD-10" },
@@ -1784,249 +1241,408 @@
       { phase: "cleared", label: "gate 6 of 6 · pyx12" },
     ];
     let gateIdx = 2;
-    const orbPhase = document.getElementById("orbPhase");
-    const orbCycle = document.getElementById("orbCycle");
-    const orbCard = document.getElementById("orbCard");
-
     setInterval(() => {
-      if (!orbCard.classList.contains("paused")) {
+      if (!document.getElementById("orbCard").classList.contains("paused")) {
         gateIdx = (gateIdx + 1) % gates.length;
-        orbPhase.textContent = gates[gateIdx].phase;
-        orbCycle.textContent = gates[gateIdx].label;
+        document.getElementById("orbPhase").textContent = gates[gateIdx].phase;
+        document.getElementById("orbCycle").textContent = gates[gateIdx].label;
       }
     }, 2800);
+    document.getElementById("orbCard").addEventListener("click", () => document.getElementById("orbCard").classList.toggle("paused"));
 
-    orbCard.addEventListener("click", () => {
-      orbCard.classList.toggle("paused");
-    });
-
-    // ── 7. Strict HIPAA / QMB Gooey Toggle & Clean Claims Ring ───────────────
-    let strictOn = true;
-    const strictToggle = document.getElementById("strictToggle");
-    const toggleSub = document.getElementById("toggleSub");
-
+    // Strict Gate Toggle
     function setStrictMode(on) {
       strictOn = on;
-      strictToggle.classList.toggle("is-on", on);
-      strictToggle.setAttribute("aria-checked", String(on));
-      toggleSub.textContent = on ? "QMB · 09102" : "overrides +8";
+      const sw = document.getElementById("strictToggle");
+      sw.classList.toggle("is-on", on);
+      sw.setAttribute("aria-checked", String(on));
+      document.getElementById("toggleSub").textContent = on ? "QMB · 09102" : "overrides +8";
       cleanCount = on ? 15 : 23;
-      streakLabel.textContent = on ? "clean claims" : "unlocked";
-      sliderLiquid.style.height = on ? "70%" : "92%";
-      sliderPct.textContent = on ? "70%" : "92%";
+      document.getElementById("streakLabel").textContent = on ? "clean claims" : "unlocked";
+      document.getElementById("sliderLiquid").style.height = on ? "70%" : "92%";
+      document.getElementById("sliderPct").textContent = on ? "70%" : "92%";
       renderDial(cleanCount);
     }
-
-    strictToggle.addEventListener("click", () => setStrictMode(!strictOn));
+    document.getElementById("strictToggle").addEventListener("click", () => setStrictMode(!strictOn));
     document.getElementById("streakCard").addEventListener("click", () => setStrictMode(!strictOn));
 
-    // ── 8. Signature Liquid Melt -> Single Orb -> Mitosis Split Animation ────
-    const dashboard = document.getElementById("dashboard");
-    const liquidStage = document.getElementById("liquidStage");
-    const liquidHalo = document.getElementById("liquidHalo");
+    // Signature Liquid Melt -> Orb -> Mitosis Split
     let morphBusy = false;
-
     const blobMap = [
-      { id: "blobMain",   sel: ".main-card",          r: 34 },
-      { id: "blobAction", sel: ".action-bar-card",    r: 40 },
+      { id: "blobMain", sel: ".main-card", r: 34 },
+      { id: "blobAction", sel: ".action-bar-card", r: 40 },
       { id: "blobSlider", sel: ".liquid-slider-card", r: 54 },
-      { id: "blobOrb",    sel: ".orb-card",           r: 68 },
-      { id: "blobToggle", sel: ".toggle-card",        r: 28 },
-      { id: "blobStreak", sel: ".streak-card",        r: 28 },
+      { id: "blobOrb", sel: ".orb-card", r: 68 },
+      { id: "blobToggle", sel: ".toggle-card", r: 28 },
+      { id: "blobStreak", sel: ".streak-card", r: 28 },
     ];
-
-    function positionBlobsToWidgets() {
-      const stageRect = liquidStage.getBoundingClientRect();
-      return blobMap.map((item) => {
-        const el = document.querySelector(item.sel);
-        const r = el.getBoundingClientRect();
-        const blob = document.getElementById(item.id);
-        const x = r.left - stageRect.left;
-        const y = r.top - stageRect.top;
-        blob.style.transition = "none";
-        blob.style.width = `${r.width}px`;
-        blob.style.height = `${r.height}px`;
-        blob.style.borderRadius = `${item.r}px`;
-        blob.style.transform = `translate(${x}px, ${y}px)`;
-        return { blob, x, y, w: r.width, h: r.height, rad: item.r };
-      });
-    }
-
     function playLiquidMorph() {
       if (morphBusy) return;
       morphBusy = true;
-      const metrics = positionBlobsToWidgets();
-      const stageRect = liquidStage.getBoundingClientRect();
-      const cx = stageRect.width / 2 - 64;
-      const cy = stageRect.height * 0.44 - 64;
-
-      // Phase 1 (0.0s): Blur-dissolve inner text/icons into blank porcelain shells
-      dashboard.classList.add("dissolving");
-
+      const dash = document.getElementById("dashboard");
+      const stage = document.getElementById("liquidStage");
+      const halo = document.getElementById("liquidHalo");
+      const sr = stage.getBoundingClientRect();
+      const metrics = blobMap.map((it) => {
+        const r = document.querySelector(it.sel).getBoundingClientRect();
+        const blob = document.getElementById(it.id);
+        const x = r.left - sr.left, y = r.top - sr.top;
+        blob.style.transition = "none";
+        blob.style.width = `${r.width}px`; blob.style.height = `${r.height}px`;
+        blob.style.borderRadius = `${it.r}px`; blob.style.transform = `translate(${x}px, ${y}px)`;
+        return { blob, x, y, w: r.width, h: r.height, rad: it.r };
+      });
+      const cx = sr.width / 2 - 64, cy = sr.height * 0.44 - 64;
+      dash.classList.add("dissolving");
       setTimeout(() => {
-        // Phase 2 (0.35s): Swap to SVG gooey liquid layer & pull all 6 shells into 1 orb
-        liquidStage.classList.add("active");
-        dashboard.classList.add("melted");
-        void liquidStage.offsetWidth;
-
-        metrics.forEach(({ blob }) => {
-          blob.style.transition = "";
-          blob.style.width = "128px";
-          blob.style.height = "128px";
-          blob.style.borderRadius = "50%";
-          blob.style.transform = `translate(${cx}px, ${cy}px)`;
-        });
-        liquidHalo.classList.add("orb");
-      }, 380);
-
+        stage.classList.add("active"); dash.classList.add("melted"); void stage.offsetWidth;
+        metrics.forEach(({ blob }) => { blob.style.transition = ""; blob.style.width = "128px"; blob.style.height = "128px"; blob.style.borderRadius = "50%"; blob.style.transform = `translate(${cx}px, ${cy}px)`; });
+        halo.classList.add("orb");
+      }, 360);
       setTimeout(() => {
-        // Phase 3 (1.25s): Inflate single liquid droplet into organic rounded mass
-        const bx = stageRect.width / 2 - 155;
-        const by = stageRect.height * 0.44 - 175;
-        metrics.forEach(({ blob }) => {
-          blob.style.width = "310px";
-          blob.style.height = "350px";
-          blob.style.borderRadius = "72px";
-          blob.style.transform = `translate(${bx}px, ${by}px)`;
-        });
-        liquidHalo.classList.remove("orb");
-        liquidHalo.classList.add("inflate");
-      }, 1250);
-
+        const bx = sr.width / 2 - 155, by = sr.height * 0.44 - 175;
+        metrics.forEach(({ blob }) => { blob.style.width = "310px"; blob.style.height = "350px"; blob.style.borderRadius = "72px"; blob.style.transform = `translate(${bx}px, ${by}px)`; });
+        halo.classList.remove("orb"); halo.classList.add("inflate");
+      }, 1220);
       setTimeout(() => {
-        // Phase 4 (1.95s): Liquid mitosis — split back into the 6 soft-UI widget shells
-        liquidHalo.classList.remove("inflate");
-        metrics.forEach(({ blob, x, y, w, h, rad }) => {
-          blob.style.width = `${w}px`;
-          blob.style.height = `${h}px`;
-          blob.style.borderRadius = `${rad}px`;
-          blob.style.transform = `translate(${x}px, ${y}px)`;
-        });
-      }, 1950);
-
-      setTimeout(() => {
-        // Phase 5 (2.75s): Materialize content with blur-in & spring count-up
-        dashboard.classList.remove("melted");
-        dashboard.classList.remove("dissolving");
-        dashboard.classList.add("materializing");
-        liquidStage.classList.remove("active");
-      }, 2750);
-
-      setTimeout(() => {
-        dashboard.classList.remove("materializing");
-        setScrubState(true);
-        morphBusy = false;
-      }, 3050);
+        halo.classList.remove("inflate");
+        metrics.forEach(({ blob, x, y, w, h, rad }) => { blob.style.width = `${w}px`; blob.style.height = `${h}px`; blob.style.borderRadius = `${rad}px`; blob.style.transform = `translate(${x}px, ${y}px)`; });
+      }, 1900);
+      setTimeout(() => { dash.classList.remove("melted", "dissolving"); dash.classList.add("materializing"); stage.classList.remove("active"); }, 2700);
+      setTimeout(() => { dash.classList.remove("materializing"); setScrubState(true); morphBusy = false; }, 3000);
     }
-
     document.getElementById("btnReplayLiquid").addEventListener("click", playLiquidMorph);
     document.getElementById("btnMorphIcon").addEventListener("click", playLiquidMorph);
 
-    // ── 9. Slide-Over Inspector & Deterministic Code Check ───────────────────
-    const drawer = document.getElementById("drawerBackdrop");
-    function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
-    function closeDrawer() {
-      if (document.activeElement && drawer.contains(document.activeElement)) {
-        document.activeElement.blur();
+    // ── TAB 1: LIVE ENCOUNTER INTAKE & SCRUB ─────────────────────────────────
+    let lastGenerated837 = "";
+
+    function loadIntakePreset(kind) {
+      if (kind === "snf") {
+        document.getElementById("encId").value = "ENC-SNF-" + Math.floor(100 + Math.random() * 899);
+        document.getElementById("encDos").value = "2026-10-19";
+        document.getElementById("encPatName").value = "CAROL BRATTON-LYNCH";
+        document.getElementById("encMbi").value = "2R47DQ7TT56";
+        document.getElementById("encProv").value = "Dr. Nasser Eftekhari MD | MD | 1356442776";
+        document.getElementById("encPayer").value = "First Coast Medicare Part B FL | 09102";
+        document.getElementById("encNote").value = "Rehab. Medicine Consultation Report — Glades West Rehabilitation and Nursing Center (POS 31).\nPatient seen for rehab. medicine evaluation and treatment courtesy of Dr. Vidor-Dazil.\nAssessment & Plan:\n1. Generalized muscle weakness (M62.81) — skilled PT/OT.\n2. Essential hypertension (I10) — continue meds.\n3. Osteoarthritis of left hip (M16.12) — conservative care.\nTotal time spent: 38 minutes.";
+      } else if (kind === "office") {
+        document.getElementById("encId").value = "ENC-OFF-" + Math.floor(100 + Math.random() * 899);
+        document.getElementById("encDos").value = "2026-11-12";
+        document.getElementById("encPatName").value = "JORGE ROMERO";
+        document.getElementById("encMbi").value = "2PG4AM3NG79";
+        document.getElementById("encProv").value = "Dr. Nasser Eftekhari MD | MD | 1356442776";
+        document.getElementById("encPayer").value = "First Coast Medicare Part B FL | 09102";
+        document.getElementById("encNote").value = "Office Visit (POS 11). Chief Complaint: Right knee osteoarthritis pain.\nAssessment & Plan:\n1. Right knee osteoarthritis (M17.11) — performed ultrasound-guided major joint injection today (CPT 20610).\n2. Essential hypertension (I10) — prescribed lisinopril refill.\nSignificant separately identifiable E/M evaluation performed (32 minutes).";
+      } else {
+        document.getElementById("encId").value = "ENC-HOLD-" + Math.floor(100 + Math.random() * 899);
+        document.getElementById("encDos").value = "2026-11-15";
+        document.getElementById("encPatName").value = "MARIA TEST";
+        document.getElementById("encMbi").value = "8DJ6DF6XM55";
+        document.getElementById("encProv").value = "Jane Smith APRN | APRN | 1598766495";
+        document.getElementById("encPayer").value = "First Coast Medicare Part B FL | 09102";
+        document.getElementById("encNote").value = "Dermatology specialty visit (POS 11). Actinic keratosis (L57.0) treated with cryotherapy performed today.";
       }
-      drawer.classList.remove("open");
-      drawer.setAttribute("aria-hidden", "true");
     }
 
-    document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
-    document.getElementById("btnListIcon").addEventListener("click", openDrawer);
-    document.getElementById("btnQuickCheck").addEventListener("click", openDrawer);
-    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
-    drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
-
-    const CODE_RULES = {
-      "99304": { pos: ["31", "32", "02"], desc: "Initial NF Care (SF/Low MDM, ≥25m, no -AI for consults)", r26: "$71.14 / $81.16", r27: "$69.50 / $79.28" },
-      "99305": { pos: ["31", "32", "02"], desc: "Initial NF Care (Moderate MDM, ≥35m, no -AI for consults)", r26: "$119.58 / $140.95", r27: "$116.82 / $137.69" },
-      "99306": { pos: ["31", "32", "02"], desc: "Initial NF Care (High MDM, ≥45m CMS / 50m AMA)", r26: "$163.33 / $194.36", r27: "$159.56 / $189.87" },
-      "99308": { pos: ["31", "32", "02"], desc: "Subsequent NF Care (Low MDM, ≥15-20m)", r26: "$67.80 / $79.22", r27: "$66.23 / $77.39" },
-      "99309": { pos: ["31", "32", "02"], desc: "Subsequent NF Care (Moderate MDM, ≥30m)", r26: "$98.53 / $114.80", r27: "$96.25 / $112.15" },
-      "99213": { pos: ["11", "02", "10", "22"], desc: "Office Est. (Low MDM, 20-29m; CY27 Mod -B1 +16% eligible)", r26: "$57.45 / $95.19", r27: "$56.12 / $92.99" },
-      "99214": { pos: ["11", "02", "10", "22"], desc: "Office Est. (Moderate MDM, 30-39m; CY27 Mod -B1 +16% eligible)", r26: "$84.50 / $135.61", r27: "$82.55 / $132.47" },
-      "G2211": { pos: ["11", "02", "10", "12"], desc: "CY 2026 flat (~$17.37) — RETIRED Jan 1, 2027 -> Modifier -B1 (+16%) / -B2 (+32%)", r26: "$17.37", r27: "RETIRED (-B1/-B2)" },
-    };
-
-    // ── 10. Optional Live /api/v1/* Backend Sync ─────────────────────────────
-    const inApiKey = document.getElementById("inApiKey");
-    const apiConnBadge = document.getElementById("apiConnBadge");
-    const liveApiMeta = document.getElementById("liveApiMeta");
-    let liveApiKey = new URLSearchParams(window.location.search).get("api_key") || sessionStorage.getItem("medbill_api_key") || "";
-    if (liveApiKey) {
-      inApiKey.value = liveApiKey;
-      syncLiveBackend(liveApiKey);
-    }
-
-    async function syncLiveBackend(key) {
-      if (!key) return;
-      apiConnBadge.textContent = "SYNCING...";
+    document.getElementById("btnRunEncounter").addEventListener("click", async () => {
+      const box = document.getElementById("intakeResultBox");
+      const ediBox = document.getElementById("intakeEdiBox");
+      const btnSend = document.getElementById("btnSend837ToPreflight");
+      box.style.display = "block"; ediBox.style.display = "none"; btnSend.style.display = "none";
+      box.innerHTML = "Running live 8-tier medical billing pipeline...";
       try {
-        const headers = { "X-API-Key": key, "Content-Type": "application/json" };
-        const [mpfsResp, ffResp] = await Promise.all([
-          fetch("/api/v1/compliance/mpfs-rates", { headers }),
-          fetch("/api/v1/office-ally/freefall/status", { headers }),
+        const nameParts = document.getElementById("encPatName").value.trim().split(/\s+/);
+        const first = nameParts[0] || "JANE", last = nameParts.slice(1).join(" ") || "DOE";
+        const [provName, provType, provNpi] = document.getElementById("encProv").value.split("|").map(s => s.trim());
+        const [payerName, payerId] = document.getElementById("encPayer").value.split("|").map(s => s.trim());
+        const isHoldPreset = (provType || "").toUpperCase() === "APRN";
+
+        const payload = {
+          encounter_id: document.getElementById("encId").value.trim(),
+          date_of_service: document.getElementById("encDos").value.trim(),
+          document_content: document.getElementById("encNote").value,
+          document_type: "OCR_TEXT",
+          is_telehealth: false,
+          patient: {
+            first_name: first, last_name: last, dob: "1948-05-12", gender: "F",
+            member_id: document.getElementById("encMbi").value.trim(),
+            address: "3492 FOXCROFT RD APT 203", city: "MIRAMAR", state: "FL", zip: "33025"
+          },
+          provider: {
+            name: provName || "Dr. Nasser Eftekhari MD",
+            type: provType || "MD",
+            npi: provNpi || "1356442776",
+            billing_npi_type_2: "1356442776",
+            tax_id: "593481920",
+            taxonomy_code: "208100000X",
+            state: "FL",
+            specialty: isHoldPreset ? "Dermatology" : "Physical Medicine & Rehabilitation",
+            fl_autonomous_registered: isHoldPreset,
+            has_collaborative_protocol: !isHoldPreset,
+            address: "15955 BASS CREEK RD", city: "MIRAMAR", zip: "330270301", phone: "9545551234"
+          },
+          payer: { name: payerName || "First Coast Medicare Part B FL", payer_id: payerId || "09102", type: "Medicare" }
+        };
+
+        const res = await apiFetch("/api/v1/encounter/process", { method: "POST", body: JSON.stringify(payload) });
+        const dxs = (res.diagnosis_codes || []).map(d => d.code).join(", ") || "None";
+        const cpts = (res.cpt_codes || []).map(c => `${c.code}${c.modifiers?.length ? "-" + c.modifiers.join(",") : ""} ($${c.charge})`).join(", ") || "None";
+        const issues = (res.scrutiny_issues || []).map(i => `<br>• <strong>[${i.severity}] ${i.code}:</strong> ${i.message}`).join("");
+
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span class="${res.status === "TRANSMITTED_CLEAN_CLAIM" ? "tag-orange" : "tag-sage"}">${res.status}</span>
+            <span><strong>Confidence:</strong> ${Math.round((res.confidence_score || 0) * 100)}% · <strong>POS:</strong> ${res.place_of_service || "—"} · <strong>Total:</strong> $${Number(res.total_charge || 0).toFixed(2)}</span>
+          </div>
+          <div><strong>CPT Lines:</strong> <code>${cpts}</code></div>
+          <div><strong>ICD-10-CM:</strong> <code>${dxs}</code></div>
+          ${issues ? `<div style="margin-top:6px;"><strong>Scrutiny Findings:</strong>${issues}</div>` : "<div style='margin-top:6px;color:var(--tangerine-1);font-weight:700;'>✓ Passed all 8 clinical &amp; compliance scrutiny tiers.</div>"}
+        `;
+        if (res.x12_837_edi) {
+          lastGenerated837 = res.x12_837_edi;
+          ediBox.textContent = res.x12_837_edi;
+          ediBox.style.display = "block";
+          btnSend.style.display = "inline-flex";
+        }
+        loadReviewQueueAndLedger();
+      } catch (e) {
+        box.innerHTML = `<strong style="color:#d93800;">Error:</strong> ${e.message} (Make sure your X-API-Key is connected in the top bar.)`;
+      }
+    });
+
+    document.getElementById("btnSend837ToPreflight").addEventListener("click", () => {
+      document.getElementById("oaEdiInput").value = lastGenerated837;
+      switchWorkbench("officeally");
+      runOAPreflight();
+    });
+
+    // ── TAB 2: HITL QUEUE & LEDGER ───────────────────────────────────────────
+    async function loadReviewQueueAndLedger() {
+      const list = document.getElementById("queueList");
+      try {
+        const [qRes, aRes] = await Promise.all([
+          apiFetch("/api/v1/claims/review-queue"),
+          apiFetch("/api/v1/claims/aging/worklist"),
         ]);
-        if (!mpfsResp.ok) throw new Error(`HTTP ${mpfsResp.status}`);
-        const mpfs = await mpfsResp.json();
-        const ff = ffResp.ok ? await ffResp.json() : null;
-        liveApiKey = key;
-        sessionStorage.setItem("medbill_api_key", key);
-        apiConnBadge.className = "badge-clean";
-        apiConnBadge.textContent = "LIVE API OK";
-        const cf27 = mpfs?.conversion_factors?.["2027"]?.non_qp_standard || 32.6286;
-        const ffState = ff ? (ff.installed ? "Freefall Installed (Dry-Run Ready)" : "Freefall Not Installed") : "Unknown";
-        liveApiMeta.innerHTML = `<strong>Live Sync Active:</strong> CY 2027 Non-QP CF <code>$${cf27}</code> · ${ffState} · Code Checker now calls <code>POST /api/v1/assistant/code-check</code> live.`;
-      } catch (err) {
-        apiConnBadge.className = "badge-hold";
-        apiConnBadge.textContent = "OFFLINE FALLBACK";
-        liveApiMeta.textContent = `Live API auth unavailable (${err.message}); using verified local 2026/2027 rules.`;
+        const items = qRes.pending_claims || qRes.queue || [];
+        const aging = aRes.worklist || aRes.claims || [];
+        document.getElementById("queueCountBadge").textContent = items.length;
+        document.getElementById("kpiPending").textContent = items.length;
+        document.getElementById("kpiAging").textContent = aging.length;
+        if (!items.length) {
+          list.innerHTML = `<div class="soft-well-box"><strong>Queue Clear (0 pending holds).</strong> Trigger the <em>"Trigger HITL Hold"</em> preset in <strong>Scrub Claim</strong> to test live human-in-the-loop approval.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(c => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:800;font-size:13px;">${c.patient_control_number} · ${c.patient_name || "Patient"}</div>
+              <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;">Charge: $${Number(c.total_charge || 0).toFixed(2)} · Confidence: ${Math.round((c.confidence_score || 0)*100)}% · ${(c.scrutiny_issues || []).map(i=>i.code).join(", ") || "Review"}</div>
+            </div>
+            <button class="mini-pill-btn active" onclick="approveClaim('${c.patient_control_number}')">✓ Approve &amp; Transmit</button>
+          </div>
+        `).join("");
+      } catch (e) {
+        list.innerHTML = `<div class="soft-well-box">Connect your <code>X-API-Key</code> in the top bar to load the live HITL Review Queue (${e.message}).</div>`;
       }
     }
 
-    document.getElementById("btnConnectApi").addEventListener("click", () => {
-      syncLiveBackend(inApiKey.value.trim());
-    });
+    async function approveClaim(pcn) {
+      try {
+        const res = await apiFetch(`/api/v1/claims/${encodeURIComponent(pcn)}/approve-and-transmit`, {
+          method: "POST",
+          body: JSON.stringify({ resolved_by: "BILLER_LIQUID_UI", resolution_notes: "Verified via Liquid Soft-UI HITL Queue" })
+        });
+        alert(`Approved ${pcn}: ${res.status || "TRANSMITTED"}`);
+        loadReviewQueueAndLedger();
+      } catch (e) { alert(`Approval error: ${e.message}`); }
+    }
 
-    document.getElementById("btnRunCodeCheck").addEventListener("click", async () => {
-      const cpt = document.getElementById("inCpt").value.trim().toUpperCase();
-      const icd = document.getElementById("inIcd").value.trim().toUpperCase();
-      const pos = document.getElementById("inPos").value.trim().padStart(2, "0");
-      const out = document.getElementById("codeCheckOut");
+    async function pollOAAcks() {
+      const out = document.getElementById("ackPollOut");
+      out.style.display = "block"; out.textContent = "Polling Office Ally acknowledgments...";
+      try {
+        const res = await apiFetch("/api/v1/transmission/poll-acknowledgments", { method: "POST" });
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (e) { out.textContent = `Error: ${e.message}`; }
+    }
 
-      if (liveApiKey) {
-        out.textContent = "Checking live against /api/v1/assistant/code-check...";
-        try {
-          const resp = await fetch("/api/v1/assistant/code-check", {
-            method: "POST",
-            headers: { "X-API-Key": liveApiKey, "Content-Type": "application/json" },
-            body: JSON.stringify({ cpt_codes: [cpt], icd10_codes: [icd], pos, payer_type: "MEDICARE", provider_type: "MD" }),
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            const issueHtml = (data.issues || []).map((i) => `<br>• [${i.severity}] ${i.code}: ${i.message}`).join("");
-            out.innerHTML = `<strong>LIVE API ${data.verified ? "VERIFIED" : "ISSUES FOUND"}:</strong> CPT <code>${cpt}</code> · ICD-10 <code>${icd}</code> · POS <code>${pos}</code>${issueHtml || " — 0 blocking issues."}`;
-            return;
-          }
-        } catch (_) { /* fall through to deterministic offline verifier */ }
-      }
+    // ── TAB 3: AI CODER, CODE CHECK & 2026/2027 MPFS ─────────────────────────
+    async function loadLiveMpfsRates() {
+      try {
+        const res = await apiFetch("/api/v1/compliance/mpfs-rates");
+        const c26 = res.conversion_factors["2026"], c27 = res.conversion_factors["2027"];
+        const r99305 = res.cpt_national_rates["99305"]["2027"];
+        document.getElementById("mpfsStrip").innerHTML = `
+          <div class="kpi-tile"><div class="lbl">CY 2026 Non-QP CF</div><div class="val">$${c26.non_qp_standard}</div><div class="sub">QP: $${c26.qp_apm}</div></div>
+          <div class="kpi-tile"><div class="lbl">CY 2027 Non-QP CF</div><div class="val">$${c27.non_qp_standard}</div><div class="sub">${c27.yoy_change_non_qp_pct}% (Live JSON)</div></div>
+          <div class="kpi-tile"><div class="lbl">99305 SNF (2027)</div><div class="val">$${r99305.facility_pos31}</div><div class="sub">POS 32 NF: $${r99305.non_facility_pos32}</div></div>
+          <div class="kpi-tile"><div class="lbl">Verified CPTs</div><div class="val">${Object.keys(res.cpt_national_rates).length}</div><div class="sub">Updated ${res.metadata.last_updated}</div></div>
+        `;
+      } catch (e) { alert(`Connect API key first: ${e.message}`); }
+    }
 
-      const meta = CODE_RULES[cpt];
-      if (!meta) {
-        out.innerHTML = `<strong>ABSTAINED_UNVERIFIED (Zero-Hallucination Guard):</strong> <code>${cpt}</code> is not in the quick offline table — connect your <code>X-API-Key</code> above to query <code>POST /api/v1/assistant/code-check</code> live.`;
-        return;
-      }
-      const posOk = meta.pos.includes(pos);
-      if (!posOk) {
-        out.innerHTML = `<strong style="color:#d93800;">BLOCKED — POS_CPT_MISMATCH:</strong> CPT <code>${cpt}</code> (${meta.desc}) is NOT valid with POS <code>${pos}</code>. Allowed POS: <code>${meta.pos.join(", ")}</code>.`;
-        return;
-      }
-      out.innerHTML = `<strong>VERIFIED:</strong> <code>${cpt}</code> — ${meta.desc}.<br>POS <code>${pos}</code> compatible · Dx <code>${icd}</code> · <strong>CY26:</strong> ${meta.r26} · <strong>CY27:</strong> ${meta.r27}.`;
-    });
+    async function runLiveCodeCheck() {
+      const box = document.getElementById("codeCheckResult");
+      box.textContent = "Running deterministic 2026/2027 verification...";
+      try {
+        const cpts = document.getElementById("chkCpt").value.split(",").map(s => s.trim()).filter(Boolean);
+        const icds = document.getElementById("chkIcd").value.split(",").map(s => s.trim()).filter(Boolean);
+        const pos = document.getElementById("chkPos").value.trim().padStart(2, "0");
+        const res = await apiFetch("/api/v1/assistant/code-check", {
+          method: "POST",
+          body: JSON.stringify({ cpt_codes: cpts, icd10_codes: icds, pos, payer_type: "MEDICARE", provider_type: "MD" })
+        });
+        const issues = (res.issues || []).map(i => `<br>• <strong>[${i.severity}] ${i.code}:</strong> ${i.message}`).join("");
+        const cites = (res.citations || []).slice(0, 3).map(c => c.source).join(" · ");
+        box.innerHTML = `<span class="${res.verified ? "tag-orange" : "tag-sage"}">${res.verified ? "VERIFIED CLEAN" : "ISSUES BLOCKED"}</span>${issues || " — 0 blocking compliance issues found."}<div style="margin-top:8px;font-size:10.5px;color:var(--ink-secondary);"><strong>Citations:</strong> ${cites || "Verified Reference Tables"}</div>`;
+      } catch (e) { box.innerHTML = `<strong style="color:#d93800;">Error:</strong> ${e.message}`; }
+    }
 
-    // Boot: start metaballs & render initial state
+    async function runLiveAssistantAsk() {
+      const box = document.getElementById("askResult");
+      box.style.display = "block"; box.textContent = "Querying deterministic standards knowledge base...";
+      try {
+        const res = await apiFetch("/api/v1/assistant/ask", {
+          method: "POST",
+          body: JSON.stringify({ query: document.getElementById("askQuery").value })
+        });
+        const cites = (res.citations || []).map(c => `${c.source} (${c.section})`).join(" | ");
+        box.innerHTML = `<span class="${res.verified ? "tag-orange" : "tag-sage"}">${res.status}</span><div style="margin-top:8px;">${res.answer}</div>${cites ? `<div style="margin-top:8px;font-size:10.5px;color:var(--ink-secondary);"><strong>Citations:</strong> ${cites}</div>` : ""}`;
+      } catch (e) { box.innerHTML = `<strong style="color:#d93800;">Error:</strong> ${e.message}`; }
+    }
+
+    // ── TAB 4: OFFICE ALLY 5010A1 PRE-FLIGHT, 270/271 & FREEFALL ─────────────
+    async function checkFreefallStatus() {
+      const box = document.getElementById("freefallBox");
+      box.textContent = "Checking Freefall HIPAA-local bridge readiness...";
+      try {
+        const res = await apiFetch("/api/v1/office-ally/freefall/status");
+        box.innerHTML = `
+          <span class="${res.installed ? "tag-orange" : "tag-sage"}">${res.installed ? "FREEFALL INSTALLED" : "NOT INSTALLED"}</span>
+          <span class="tag-sage" style="margin-left:6px;">HIPAA Local-Only: ${res.hipaa_local_only}</span>
+          <div style="margin-top:8px;"><strong>Executable:</strong> <code>${res.executable || "N/A"}</code> · <strong>Dry-Run Ready:</strong> ${res.ready_for_dry_run}</div>
+          <div style="margin-top:4px;font-size:11px;color:var(--ink-secondary);">${(res.blockers || ["Ready for live portal automation."]).join(" | ")}</div>
+        `;
+      } catch (e) { box.innerHTML = `<strong style="color:#d93800;">Error:</strong> ${e.message}`; }
+    }
+
+    async function runOAPreflight() {
+      const out = document.getElementById("oaPreflightOut");
+      out.style.display = "block"; out.textContent = "Running 8-suite Office Ally Companion Guide + pyx12 audit...";
+      try {
+        const edi = document.getElementById("oaEdiInput").value.trim();
+        const res = await apiFetch("/api/v1/office-ally/preflight", {
+          method: "POST",
+          body: JSON.stringify({ edi_content: edi, filename: "OFFICE_ALLY_BATCH_TEST.837", run_pyx12: true })
+        });
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (e) { out.textContent = `Error: ${e.message}`; }
+    }
+
+    async function runLiveEligibility() {
+      const out = document.getElementById("oaPreflightOut");
+      out.style.display = "block"; out.textContent = "Checking 270/271 eligibility...";
+      try {
+        const res = await apiFetch("/api/v1/eligibility/check", {
+          method: "POST",
+          body: JSON.stringify({
+            patient: { first_name: "CAROL", last_name: "BRATTON-LYNCH", dob: "1961-04-05", gender: "F", member_id: "2R47DQ7TT56" },
+            payer: { name: "First Coast Medicare Part B FL", payer_id: "09102", type: "Medicare" }
+          })
+        });
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (e) { out.textContent = `Error: ${e.message}`; }
+    }
+
+    // ── TAB 5: 835 ERA REMITTANCE & APPEALS ──────────────────────────────────
+    function loadSample835() {
+      document.getElementById("eraInput").value =
+`ISA*00*          *00*          *ZZ*330897513      *ZZ*MAGNOLIA_HEALTH*261217*1200*^*00501*000000101*0*P*:~
+GS*HP*330897513*MAGNOLIA_HEALTH*20261217*1200*101*X*005010X221A1~
+ST*835*0001*005010X221A1~
+BPR*I*119.58*C*ACH*CCP*01*123456789*DA*987654321*1591234567**01*123456789*DA*111222333*20261217~
+TRN*1*ERA20261217001*1591234567~
+N1*PR*FIRST COAST SERVICE OPTIONS~
+CLP*ENC-LIQUID-001*1*165.00*119.58*29.89*MB*ICN99887766*31*1~
+SVC*HC:99305*165.00*119.58**1~
+CAS*CO*45*15.53~
+CAS*PR*2*29.89~
+CLP*ENC-DENIED-002*4*175.00*0.00*0.00*MB*ICN99887767*11*1~
+SVC*HC:99214*175.00*0.00**1~
+CAS*CO*97*175.00~
+SE*12*0001~
+GE*1*101~
+IEA*1*000000101~`;
+    }
+
+    async function runEraIngest() {
+      const out = document.getElementById("eraOut");
+      out.style.display = "block"; out.textContent = "Parsing 835 ERA & generating denial appeals...";
+      try {
+        const res = await apiFetch("/api/v1/remittance/ingest-835", {
+          method: "POST",
+          body: JSON.stringify({ raw_835_edi: document.getElementById("eraInput").value })
+        });
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (e) { out.textContent = `Error: ${e.message}`; }
+    }
+
+    // ── TAB 6: CRM & ROI CALCULATOR ──────────────────────────────────────────
+    async function runRoiCalc() {
+      const out = document.getElementById("roiOut");
+      out.style.display = "block"; out.textContent = "Calculating revenue recovery ROI...";
+      try {
+        const res = await apiFetch("/api/v1/growth/roi-calculator", {
+          method: "POST",
+          body: JSON.stringify({
+            monthly_claims: Number(document.getElementById("roiClaims").value || 750),
+            avg_claim_amount: Number(document.getElementById("roiAvg").value || 195),
+            current_denial_rate_pct: Number(document.getElementById("roiDenial").value || 12),
+            specialty: "Physical Medicine & Rehabilitation",
+            state: "FL"
+          })
+        });
+        out.innerHTML = `<span class="tag-orange">ANNUAL UPSIDE</span><pre class="soft-pre" style="margin-top:10px;">${JSON.stringify(res, null, 2)}</pre>`;
+      } catch (e) { out.innerHTML = `<strong style="color:#d93800;">Error:</strong> ${e.message}`; }
+    }
+
+    async function loadCrmLeads() {
+      const list = document.getElementById("crmList");
+      list.innerHTML = `<div class="soft-well-box">Loading CRM leads...</div>`;
+      try {
+        const res = await apiFetch("/api/v1/growth/leads?limit=25");
+        const leads = res.leads || [];
+        if (!leads.length) {
+          list.innerHTML = `<div class="soft-well-box">No leads yet — click <strong>Scrape Live Miami PM&amp;R Clinics (NPPES)</strong> above.</div>`;
+          return;
+        }
+        list.innerHTML = leads.slice(0, 15).map(l => `
+          <div class="list-item">
+            <div>
+              <div style="font-weight:800;font-size:12.5px;">${l.organization_name || l.provider_name || "Clinic"}</div>
+              <div style="font-size:11px;color:var(--ink-secondary);">NPI ${l.npi} · ${l.city || ""}, ${l.state || "FL"} · ${l.specialty || ""}</div>
+            </div>
+            <span class="tag-sage">${l.status || "NEW"}</span>
+          </div>
+        `).join("");
+      } catch (e) { list.innerHTML = `<div class="soft-well-box">Error: ${e.message}</div>`; }
+    }
+
+    async function scrapeLiveLeads() {
+      const list = document.getElementById("crmList");
+      list.innerHTML = `<div class="soft-well-box">Querying live U.S. CMS NPPES Registry API...</div>`;
+      try {
+        await apiFetch("/api/v1/growth/leads/scrape", {
+          method: "POST",
+          body: JSON.stringify({ taxonomy_description: "Physical Medicine", state: "FL", city: "Miami", limit: 10, enumeration_type: "NPI-2" })
+        });
+        loadCrmLeads();
+      } catch (e) { list.innerHTML = `<div class="soft-well-box">Error: ${e.message}</div>`; }
+    }
+
+    // Boot
     renderDial(cleanCount);
     animateMetaballs();
   </script>
