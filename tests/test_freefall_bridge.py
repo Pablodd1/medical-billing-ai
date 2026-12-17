@@ -75,5 +75,24 @@ class TestFreefallPortalBridge(unittest.TestCase):
         self.assertTrue(any("ollama pull qwen2.5vl:7b" in b for b in status["blockers"]))
 
 
+    def test_liquid_soft_ui_root_and_liquid_routes(self):
+        from fastapi.testclient import TestClient
+        from api import app
+
+        client = TestClient(app)
+        r_html = client.get("/", headers={"Accept": "text/html"})
+        self.assertEqual(r_html.status_code, 200)
+        self.assertIn("MedBill AI", r_html.text)
+        self.assertIn("liquid-goo", r_html.text)
+
+        r_json = client.get("/", headers={"Accept": "application/json"})
+        self.assertEqual(r_json.status_code, 200)
+        self.assertEqual(r_json.json()["status"], "OPERATIONAL")
+
+        r_liq = client.get("/liquid")
+        self.assertEqual(r_liq.status_code, 200)
+        self.assertIn("/api/v1/assistant/code-check", r_liq.text)
+
+
 if __name__ == "__main__":
     unittest.main()

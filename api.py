@@ -125,15 +125,32 @@ class OfficeAllyPreflightRequest(BaseModel):
     run_pyx12: bool = True
     verified_submitter_ids: Optional[List[str]] = None
 
-@app.get("/")
-def root():
+@app.get("/liquid", response_class=HTMLResponse)
+def liquid_portal_preview():
+    """Liquid Soft-UI / Gooey Neumorphism Medical Billing AI Companion (public summary view, zero PHI)."""
+    template_path = os.path.join(os.path.dirname(__file__), "templates", "liquid_portal.html")
+    if not os.path.exists(template_path):
+        raise HTTPException(status_code=404, detail="Liquid portal template not found.")
+    with open(template_path, "r", encoding="utf-8") as f:
+        return HTMLResponse(content=f.read())
+
+@app.get("/api/status")
+def api_status():
     return {
         "service": "Autonomous Medical Billing AI Engine",
         "status": "OPERATIONAL",
         "version": "2.0.0",
         "clearinghouse": "Office Ally (SFTP, ftp10.officeally.com:22)",
+        "liquid_ui_url": "/liquid",
         "docs_url": "/docs"
     }
+
+@app.get("/")
+def root(accept: Optional[str] = Header(default="")):
+    """Serves the Liquid Soft-UI Companion to browsers (Accept: text/html) and JSON service metadata to API clients."""
+    if accept and "text/html" in accept.lower():
+        return liquid_portal_preview()
+    return api_status()
 
 @app.get("/health")
 def health_check():

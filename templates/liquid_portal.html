@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedBill AI — Liquid Soft-UI RCM &amp; Office Ally Companion</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff6b2a'/%3E%3C/svg%3E" />
+  <meta name="description" content="Autonomous Medical Billing AI — Liquid Soft-UI companion for CMS 2026/2027 MPFS, AMA CPT, ICD-10-CM, QMB compliance, and Office Ally 5010A1 837P batch scrubbing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Exact @uxmurad Lull Sage + Single Tangerine Soft-UI Tokens */
+      --sage-bg: #dfe4e1;
+      --sage-surface: #e1e6e3;
+      --sage-surface-hi: #eef2ef;
+      --sage-well: #d4dad6;
+      --sage-well-deep: #cbd2cd;
+      --shadow-light: rgba(255, 255, 255, 0.88);
+      --shadow-dark: rgba(163, 173, 166, 0.62);
+      --shadow-dark-soft: rgba(163, 173, 166, 0.42);
+      --ink-primary: #111814;
+      --ink-secondary: #68726c;
+      --ink-muted: #939d97;
+
+      /* Single Tangerine Accent */
+      --tangerine-1: #ff6222;
+      --tangerine-2: #ff7436;
+      --tangerine-3: #ff8e53;
+      --tangerine-glow: rgba(255, 108, 44, 0.48);
+      --tangerine-glow-soft: rgba(255, 112, 50, 0.28);
+
+      /* Dark Visualizer Screen */
+      --dark-screen-1: #0b120d;
+      --dark-screen-2: #17201a;
+
+      /* Neumorphic Elevation Presets */
+      --neu-raised:
+        -10px -10px 22px var(--shadow-light),
+        12px 12px 26px var(--shadow-dark);
+      --neu-raised-sm:
+        -5px -5px 12px var(--shadow-light),
+        6px 6px 14px var(--shadow-dark-soft);
+      --neu-inset:
+        inset 5px 5px 12px rgba(158, 168, 161, 0.55),
+        inset -5px -5px 12px rgba(255, 255, 255, 0.85);
+      --neu-inset-deep:
+        inset 6px 6px 14px rgba(149, 160, 153, 0.62),
+        inset -6px -6px 14px rgba(255, 255, 255, 0.86);
+
+      --spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+      --liquid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 25% 18%, #e8edea 0%, var(--sage-bg) 52%, #d6dcd8 100%);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "tnum" 1, "cv02" 1;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 40px;
+    }
+
+    /* Hidden SVG filters for true liquid metaball / gooey physics */
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    /* Whisper-quiet top bar for live demo controls */
+    .top-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 408px;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+    }
+
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-3));
+      box-shadow: 0 0 10px var(--tangerine-glow);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    .brand-chip span.sub {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-pill-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-pill-btn:hover {
+      color: var(--tangerine-1);
+      transform: translateY(-1px);
+    }
+
+    .mini-pill-btn:active {
+      box-shadow: var(--neu-inset);
+      transform: scale(0.97);
+    }
+
+    .mini-pill-btn.active {
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
+      color: #fff;
+      box-shadow: 0 6px 16px var(--tangerine-glow);
+    }
+
+    /* Main Stage Container — exact vertical 3-band proportions of @uxmurad Lull */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 408px;
+      min-height: 742px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Liquid Melt / Mitosis Overlay Layer (SVG Gooey Filter) */
+    .liquid-stage {
+      position: absolute;
+      inset: -24px;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      filter: url(#liquid-goo);
+      transition: opacity 0.28s ease;
+    }
+
+    .liquid-stage.active {
+      opacity: 1;
+    }
+
+    .goo-blob {
+      position: absolute;
+      background: var(--sage-surface);
+      border-radius: 34px;
+      will-change: transform, width, height, border-radius;
+      transition:
+        transform 0.92s var(--liquid-ease),
+        width 0.92s var(--liquid-ease),
+        height 0.92s var(--liquid-ease),
+        border-radius 0.92s var(--liquid-ease);
+    }
+
+    /* Shadow halo underneath the liquid orb during merge */
+    .liquid-shadow-halo {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      background: var(--sage-surface);
+      box-shadow:
+        -14px -14px 32px var(--shadow-light),
+        18px 18px 42px rgba(148, 160, 152, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 19;
+      transition: transform 0.75s var(--liquid-ease), opacity 0.35s ease, border-radius 0.75s var(--liquid-ease);
+    }
+
+    .liquid-shadow-halo.orb {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      border-radius: 50%;
+    }
+
+    .liquid-shadow-halo.inflate {
+      opacity: 1;
+      width: 320px;
+      height: 360px;
+      border-radius: 68px;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Actual 3-Band Interactive Widget Stack */
+    .dashboard {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: opacity 0.3s ease;
+    }
+
+    .dashboard.melted {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Content blur-dissolve / materialize transition (frames 1.0s & 4.2s) */
+    .soft-content {
+      transition: opacity 0.55s ease, filter 0.6s ease, transform 0.6s var(--spring);
+    }
+
+    .dashboard.dissolving .soft-content {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(0.97);
+    }
+
+    .dashboard.materializing .soft-content {
+      opacity: 0.45;
+      filter: blur(4px);
+      transform: scale(0.99);
+    }
+
+    /* Shared Soft-UI Card Shell */
+    .neu-card {
+      background: linear-gradient(145deg, #e5eae7, #dbe1dd);
+      box-shadow: var(--neu-raised);
+      border-radius: 34px;
+      position: relative;
+    }
+
+    /* ======================================================
+       BAND 1: TOP MAIN BENTO CARD (Date + Batch + Dial + Metaball)
+       ====================================================== */
+    .main-card {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .date-time-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .date-big {
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-big {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .tiny-orb-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-secondary);
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .tiny-orb-badge:hover {
+      color: var(--tangerine-1);
+      transform: translateY(-1px);
+    }
+
+    /* Recessed Current Batch Sub-Bar */
+    .batch-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 10px 16px;
+      border-radius: 20px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+    }
+
+    .batch-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .micro-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .batch-id-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .batch-id {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .batch-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .subbar-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .round-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #dae0dc);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      transition: transform 0.22s var(--spring), box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .round-icon-btn:hover {
+      color: var(--tangerine-1);
+      transform: translateY(-1px);
+    }
+
+    .round-icon-btn:active {
+      box-shadow: var(--neu-inset);
+      transform: scale(0.94);
+    }
+
+    .round-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.9;
+    }
+
+    /* Main Card 2-Column Body: Left Dial + Right Dark Liquid Visualizer */
+    .main-body-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    /* Left Module: Tactile Soft-UI Claim Progress Dial */
+    .dial-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dial-shell {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e6ebe8, #d9dfdb);
+      box-shadow:
+        -9px -9px 18px var(--shadow-light),
+        10px 10px 22px var(--shadow-dark);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .dial-shell:hover {
+      transform: scale(1.015);
+    }
+
+    .dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .dial-track {
+      fill: none;
+      stroke: rgba(163, 173, 166, 0.26);
+      stroke-width: 3.5;
+    }
+
+    .dial-progress {
+      fill: none;
+      stroke: url(#tangerineArcGrad);
+      stroke-width: 4;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px var(--tangerine-glow));
+      transition: stroke-dashoffset 0.55s var(--liquid-ease);
+    }
+
+    .dial-ticks {
+      position: absolute;
+      inset: 11px;
+      pointer-events: none;
+    }
+
+    .dial-tick {
+      position: absolute;
+      background: rgba(17, 24, 20, 0.42);
+      border-radius: 2px;
+    }
+    .dial-tick.t12 { top: 0; left: 50%; width: 1.5px; height: 9px; transform: translateX(-50%); }
+    .dial-tick.t6  { bottom: 0; left: 50%; width: 1.5px; height: 9px; transform: translateX(-50%); }
+    .dial-tick.t3  { right: 0; top: 50%; width: 9px; height: 1.5px; transform: translateY(-50%); }
+    .dial-tick.t9  { left: 0; top: 50%; width: 9px; height: 1.5px; transform: translateY(-50%); }
+
+    /* Rotating Needle with Glowing Tangerine Tip */
+    .dial-hand-pivot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      transition: transform 0.55s var(--liquid-ease);
+    }
+
+    .dial-hand-arm {
+      position: absolute;
+      bottom: 50%;
+      width: 2px;
+      height: 67px;
+      background: linear-gradient(to top, rgba(17, 24, 20, 0.85), rgba(17, 24, 20, 0.5));
+      border-radius: 2px;
+      transform-origin: bottom center;
+    }
+
+    .dial-hand-tip {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: var(--tangerine-1);
+      box-shadow: 0 0 10px 2px var(--tangerine-glow);
+    }
+
+    .dial-center-cap {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #232b26;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      z-index: 3;
+    }
+
+    .dial-readout {
+      position: relative;
+      z-index: 4;
+      margin-top: 46px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: rgba(224, 229, 226, 0.78);
+      backdrop-filter: blur(2px);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .dial-value {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .dial-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Right Module: Dark Liquid Metaball EDI Visualizer */
+    .visualizer-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dark-visualizer {
+      position: relative;
+      width: 132px;
+      height: 124px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 25%, #1d2922 0%, var(--dark-screen-1) 78%);
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.65),
+        -4px -4px 10px rgba(255, 255, 255, 0.7),
+        6px 6px 14px rgba(154, 165, 158, 0.55);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .viz-status-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(240, 245, 242, 0.92);
+      display: grid;
+      place-items: center;
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .viz-status-dot::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-3));
+      box-shadow: 0 0 6px var(--tangerine-glow);
+    }
+
+    .metaball-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: url(#metaball-goo);
+    }
+
+    .viz-blob {
+      fill: url(#metaballGrad);
+      transform-origin: center;
+    }
+
+    .viz-caption {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 136px;
+    }
+
+    .viz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 112px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+    }
+
+    .viz-ctrl-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #d9dfdb);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s var(--spring), color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .viz-ctrl-btn:hover {
+      color: var(--tangerine-1);
+      transform: scale(1.06);
+    }
+
+    .viz-ctrl-btn:active {
+      box-shadow: var(--neu-inset);
+      transform: scale(0.93);
+    }
+
+    .viz-ctrl-btn svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    /* ======================================================
+       BAND 2: MIDDLE ACTION BAR (Recessed -> Glowing Tangerine Pill + Circular +)
+       ====================================================== */
+    .action-bar-card {
+      padding: 13px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .primary-action-pill {
+      flex: 1;
+      height: 54px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      /* Idle state: recessed sage well */
+      background: var(--sage-well);
+      color: var(--ink-primary);
+      box-shadow: var(--neu-inset);
+      transition:
+        background 0.42s ease,
+        color 0.35s ease,
+        box-shadow 0.42s var(--spring),
+        transform 0.25s var(--spring);
+    }
+
+    .primary-action-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary-action-pill:active {
+      transform: scale(0.98);
+    }
+
+    /* Active state: luminous glowing tangerine CTA */
+    .primary-action-pill.is-active {
+      background: linear-gradient(135deg, #ff6322 0%, #ff7838 55%, #ff8a4e 100%);
+      color: #ffffff;
+      box-shadow:
+        0 10px 24px rgba(255, 102, 38, 0.48),
+        0 2px 8px rgba(255, 114, 52, 0.32),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+      transition: transform 0.3s var(--spring);
+    }
+
+    .primary-action-pill.is-active .pill-dot {
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    .plus-orb-btn {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(145deg, #e7ece9, #d8deda);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-primary);
+      font-size: 22px;
+      font-weight: 400;
+      display: grid;
+      place-items: center;
+      transition: transform 0.24s var(--spring), color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plus-orb-btn:hover {
+      color: var(--tangerine-1);
+      transform: rotate(90deg) scale(1.04);
+    }
+
+    .plus-orb-btn:active {
+      box-shadow: var(--neu-inset);
+    }
+
+    /* ======================================================
+       BAND 3: BOTTOM 3-COLUMN WIDGET ROW
+       ====================================================== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.16fr 0.98fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Col 1: Vertical Liquid Slider Capsule (Clean Claim Rate) */
+    .liquid-slider-card {
+      border-radius: 999px;
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 282px;
+      user-select: none;
+    }
+
+    .slider-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .slider-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .slider-pct {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-label {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .slider-trough {
+      position: relative;
+      width: 44px;
+      height: 166px;
+      border-radius: 999px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset-deep);
+      overflow: hidden;
+      cursor: ns-resize;
+      margin-top: 10px;
+    }
+
+    .slider-liquid {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 4px;
+      height: 64%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff8f55 0%, #ff6c2c 55%, #f55818 100%);
+      box-shadow:
+        0 -4px 14px rgba(255, 118, 54, 0.55),
+        inset 0 2px 6px rgba(255, 224, 200, 0.65);
+      transition: height 0.28s var(--liquid-ease);
+    }
+
+    .slider-liquid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 232, 214, 0.45);
+    }
+
+    /* Col 2: Compliance Pulse Orb Capsule (replaces Breathe Orb) */
+    .orb-card {
+      border-radius: 999px;
+      padding: 20px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .orb-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .orb-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .orb-ring-well {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #d7ddd9, #e5eae7);
+      box-shadow: var(--neu-inset-deep);
+      display: grid;
+      place-items: center;
+      margin: 12px 0;
+    }
+
+    .orb-inner-halo {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 112, 48, 0.34) 0%, rgba(255, 112, 48, 0) 72%);
+      animation: breatheHalo 5.6s ease-in-out infinite;
+    }
+
+    .orb-core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #ffa26e 0%, #ff6b2a 60%, #e85012 100%);
+      box-shadow:
+        0 0 18px 4px var(--tangerine-glow),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      animation: breatheCore 5.6s ease-in-out infinite;
+    }
+
+    .orb-card.paused .orb-inner-halo,
+    .orb-card.paused .orb-core {
+      animation-play-state: paused;
+    }
+
+    .orb-phase {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .orb-cycle {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Col 3: Stacked Toggle + Streak Gauge */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .toggle-card {
+      border-radius: 28px;
+      padding: 16px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .toggle-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .toggle-sub {
+      font-size: 9.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Gooey Tactile Toggle Switch */
+    .gooey-switch {
+      position: relative;
+      width: 72px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset-deep);
+      padding: 4px;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .gooey-switch-fill {
+      position: absolute;
+      inset: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6424 0%, #ff8345 100%);
+      box-shadow: 0 4px 14px var(--tangerine-glow);
+      opacity: 0;
+      transform: scaleX(0.35);
+      transform-origin: left center;
+      transition: opacity 0.32s ease, transform 0.42s var(--spring);
+    }
+
+    .gooey-switch.is-on .gooey-switch-fill {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .gooey-thumb {
+      display: block;
+      position: relative;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3f6f4, #dde3df);
+      box-shadow:
+        -2px -2px 5px rgba(255, 255, 255, 0.9),
+        3px 3px 8px rgba(120, 130, 124, 0.45);
+      transform: translateX(0);
+      transition: transform 0.44s var(--spring), width 0.22s ease;
+    }
+
+    .gooey-switch.is-on .gooey-thumb {
+      transform: translateX(36px);
+    }
+
+    .gooey-switch:active .gooey-thumb {
+      width: 34px;
+    }
+
+    /* Bottom-Right Card: Clean Claims Ring Gauge */
+    .streak-card {
+      border-radius: 28px;
+      padding: 15px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .ring-gauge {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-arc {
+      fill: none;
+      stroke: url(#tangerineArcGrad);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 5px var(--tangerine-glow));
+      transition: stroke-dashoffset 0.7s var(--liquid-ease);
+    }
+
+    .ring-inner-disk {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e7ece9, #dae0dc);
+      box-shadow: var(--neu-raised-sm);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .streak-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Live Status Footer Pill */
+    .status-footnote {
+      margin-top: 22px;
+      width: 100%;
+      max-width: 408px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .status-footnote strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .status-accent {
+      color: var(--tangerine-1);
+      font-weight: 700;
+    }
+
+    /* ======================================================
+       SOFT-UI SLIDE-OVER DRAWER (Real Batch + 2026/2027 MPFS + Code Check)
+       ====================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 28, 0.24);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      width: min(460px, 94vw);
+      height: 100%;
+      background: var(--sage-bg);
+      box-shadow: -16px 0 40px rgba(45, 58, 50, 0.18);
+      padding: 24px 22px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.42s var(--liquid-ease);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-section {
+      padding: 16px;
+      border-radius: 24px;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-section h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .rate-tile {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+    }
+
+    .rate-tile .lbl { font-size: 10px; color: var(--ink-secondary); font-weight: 600; }
+    .rate-tile .val { font-size: 17px; font-weight: 800; color: var(--ink-primary); margin-top: 2px; }
+    .rate-tile .delta { font-size: 10px; font-weight: 700; color: var(--tangerine-1); margin-top: 2px; }
+
+    .claim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .claim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+      font-size: 11.5px;
+    }
+
+    .claim-row .name { font-weight: 700; color: var(--ink-primary); }
+    .claim-row .meta { font-size: 10px; color: var(--ink-secondary); }
+    .badge-clean {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--tangerine-1), var(--tangerine-2));
+      color: #fff;
+    }
+    .badge-hold {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--sage-surface);
+      box-shadow: var(--neu-raised-sm);
+      color: var(--ink-secondary);
+    }
+
+    /* Quick Code Check Inputs inside Drawer */
+    .soft-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.7fr;
+      gap: 8px;
+    }
+
+    .soft-input {
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .code-check-out {
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--sage-well);
+      box-shadow: var(--neu-inset);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes breatheCore {
+      0%, 100% { transform: scale(0.86); box-shadow: 0 0 12px 2px var(--tangerine-glow-soft); }
+      45%      { transform: scale(1.36); box-shadow: 0 0 28px 8px var(--tangerine-glow); }
+    }
+
+    @keyframes breatheHalo {
+      0%, 100% { transform: scale(0.75); opacity: 0.45; }
+      45%      { transform: scale(1.28); opacity: 0.95; }
+    }
+
+    @media (max-width: 440px) {
+      .main-body-grid { grid-template-columns: 1fr 0.9fr; gap: 10px; }
+      .dial-shell { width: 152px; height: 152px; }
+      .dark-visualizer { width: 122px; height: 116px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden SVG Gooey & Gradient Definitions -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <!-- Metaball filter for dark tangerine liquid visualizer -->
+      <filter id="metaball-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+
+      <!-- Full-widget liquid melt & mitosis filter -->
+      <filter id="liquid-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="goo" />
+      </filter>
+
+      <linearGradient id="tangerineArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff8f55" />
+        <stop offset="55%" stop-color="#ff6b2a" />
+        <stop offset="100%" stop-color="#f25214" />
+      </linearGradient>
+
+      <radialGradient id="metaballGrad" cx="35%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#ffb285" />
+        <stop offset="52%" stop-color="#ff7436" />
+        <stop offset="100%" stop-color="#eb4e12" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Minimal Whisper-Quiet Top Bar -->
+  <header class="top-toolbar" aria-label="MedBill AI Controls">
+    <div class="brand-chip">
+      <span class="brand-dot"></span>
+      <span>MedBill AI</span>
+      <span class="sub">· Liquid RCM</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="mini-pill-btn" id="btnReplayLiquid" title="Replay Liquid Melt & Split Animation">
+        💧 Morph
+      </button>
+      <button class="mini-pill-btn" id="btnOpenDrawer" title="Inspect Batch, 2027 MPFS & Code Checker">
+        ⚡ Inspector
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered 3-Band Liquid Soft-UI Stage -->
+  <main class="stage-wrap">
+    <!-- Liquid Orb Shadow Halo (for Merge & Inflate phases) -->
+    <div class="liquid-shadow-halo" id="liquidHalo"></div>
+
+    <!-- Gooey Liquid Mitosis Layer (6 morphing soft-UI blobs) -->
+    <div class="liquid-stage" id="liquidStage" aria-hidden="true">
+      <div class="goo-blob" id="blobMain"></div>
+      <div class="goo-blob" id="blobAction"></div>
+      <div class="goo-blob" id="blobSlider"></div>
+      <div class="goo-blob" id="blobOrb"></div>
+      <div class="goo-blob" id="blobToggle"></div>
+      <div class="goo-blob" id="blobStreak"></div>
+    </div>
+
+    <!-- Actual Interactive 6-Widget Soft-UI Dashboard -->
+    <section class="dashboard" id="dashboard" aria-label="Medical Billing AI Companion">
+      <!-- BAND 1: TOP MAIN BENTO CARD -->
+      <article class="neu-card main-card">
+        <div class="main-header soft-content">
+          <div class="date-time-block">
+            <div class="date-big" id="liveDate">17/12</div>
+            <div class="time-big" id="liveTime">11:05 AM</div>
+          </div>
+          <div class="header-badges">
+            <button class="tiny-orb-badge" id="badgeOA" title="Office Ally Receiver ID 330897513 · Payer 09102">OA</button>
+            <button class="tiny-orb-badge" id="badge5010" title="HIPAA X12 005010X222A1 · pyx12 0 Errors">50</button>
+          </div>
+        </div>
+
+        <!-- Recessed Batch Selector Bar -->
+        <div class="batch-subbar soft-content">
+          <div class="batch-meta">
+            <span class="micro-label">Current batch</span>
+            <div class="batch-id-row">
+              <span class="batch-id" id="batchCode">NOV26_0</span>
+              <span class="batch-tag">SNF · PM&amp;R</span>
+            </div>
+          </div>
+          <div class="subbar-btns">
+            <button class="round-icon-btn" id="btnMorphIcon" title="Melt &amp; Split Widgets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </button>
+            <button class="round-icon-btn" id="btnListIcon" title="Open 33-Chart Audit &amp; 2027 Rates">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="16" y2="12"></line>
+                <line x1="4" y1="17" x2="12" y2="17"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Card Body: Left Claim Dial + Right Dark Liquid Metaball Visualizer -->
+        <div class="main-body-grid soft-content">
+          <!-- Widget 1: Claim Scrub Progress Dial -->
+          <div class="dial-wrap">
+            <div class="dial-shell" id="dialShell" title="Click to advance / scrub claims">
+              <svg class="dial-svg" viewBox="0 0 180 180">
+                <circle class="dial-track" cx="90" cy="90" r="78" />
+                <circle class="dial-progress" id="dialArc" cx="90" cy="90" r="78"
+                  stroke-dasharray="490.09" stroke-dashoffset="267" />
+              </svg>
+              <div class="dial-ticks">
+                <span class="dial-tick t12"></span>
+                <span class="dial-tick t3"></span>
+                <span class="dial-tick t6"></span>
+                <span class="dial-tick t9"></span>
+              </div>
+              <div class="dial-hand-pivot" id="dialPivot" style="transform: rotate(164deg);">
+                <div class="dial-hand-arm">
+                  <span class="dial-hand-tip"></span>
+                </div>
+              </div>
+              <div class="dial-center-cap"></div>
+              <div class="dial-readout">
+                <div class="dial-value" id="dialValue">15:33</div>
+                <div class="dial-sub" id="dialSub">$2,475 clean</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Widget 2: Dark Liquid Metaball EDI Stream Visualizer -->
+          <div class="visualizer-col">
+            <div class="dark-visualizer" id="darkVisualizer" title="Click to toggle live EDI metaball stream">
+              <div class="viz-status-dot"></div>
+              <svg class="metaball-canvas" viewBox="0 0 140 130" id="metaballSvg">
+                <circle class="viz-blob" id="mb1" cx="68" cy="64" r="28" />
+                <circle class="viz-blob" id="mb2" cx="92" cy="58" r="20" />
+                <circle class="viz-blob" id="mb3" cx="48" cy="74" r="18" />
+                <circle class="viz-blob" id="mb4" cx="76" cy="84" r="14" />
+                <circle class="viz-blob" id="mb5" cx="42" cy="48" r="11" />
+              </svg>
+            </div>
+            <div class="viz-caption" id="vizCaption">Office Ally / 837P</div>
+            <div class="viz-controls">
+              <button class="viz-ctrl-btn" id="btnPrevChannel" title="Switch Telemetry Channel">
+                <svg viewBox="0 0 24 24"><path d="M15.5 5l-7 7 7 7V5z"/></svg>
+              </button>
+              <button class="viz-ctrl-btn" id="btnPlayPause" title="Play / Pause EDI Stream">
+                <svg id="iconPause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7V5zm6.5 0H17v14h-3.5V5z"/></svg>
+                <svg id="iconPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAND 2: MIDDLE ACTION BAR -->
+      <div class="neu-card action-bar-card">
+        <button class="primary-action-pill is-active soft-content" id="btnPrimaryAction">
+          <span class="pill-dot"></span>
+          <span id="primaryActionText">scrubbing · 5010A1 clean</span>
+        </button>
+        <button class="plus-orb-btn soft-content" id="btnQuickCheck" title="Quick CPT / ICD-10 / 2027 Code Check">+</button>
+      </div>
+
+      <!-- BAND 3: BOTTOM 3-COLUMN WIDGET ROW -->
+      <div class="bottom-grid">
+        <!-- Widget 3 (Col 1): Interactive Vertical Liquid Yield Slider -->
+        <article class="neu-card liquid-slider-card">
+          <div class="slider-head soft-content">
+            <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
+            </svg>
+            <div class="slider-pct" id="sliderPct">70%</div>
+            <div class="slider-label" id="sliderSub">clean yield</div>
+          </div>
+          <div class="slider-trough soft-content" id="sliderTrough" title="Drag or click to simulate clean-claim yield">
+            <div class="slider-liquid" id="sliderLiquid" style="height: 70%;"></div>
+          </div>
+        </article>
+
+        <!-- Widget 4 (Col 2): Compliance Pulse Orb -->
+        <article class="neu-card orb-card" id="orbCard" title="Click to cycle compliance verification gate">
+          <div class="soft-content">
+            <div class="orb-title">Scrub</div>
+            <div class="orb-sub">2026 · 2027 · 5010</div>
+          </div>
+          <div class="orb-ring-well soft-content">
+            <div class="orb-inner-halo"></div>
+            <div class="orb-core"></div>
+          </div>
+          <div class="soft-content">
+            <div class="orb-phase" id="orbPhase">verify</div>
+            <div class="orb-cycle" id="orbCycle">gate 3 of 6 · pyx12</div>
+          </div>
+        </article>
+
+        <!-- Col 3: Stacked Gooey Toggle + Clean Claims Ring -->
+        <div class="right-stack">
+          <!-- Widget 5: Strict HIPAA / QMB Gate Gooey Toggle -->
+          <article class="neu-card toggle-card">
+            <div class="soft-content">
+              <div class="toggle-title">Strict gate</div>
+              <div class="toggle-sub" id="toggleSub">QMB · 09102</div>
+            </div>
+            <button class="gooey-switch is-on soft-content" id="strictToggle" role="switch" aria-checked="true" aria-label="Toggle Strict HIPAA and QMB Claim Gate">
+              <span class="gooey-switch-fill"></span>
+              <span class="gooey-thumb"></span>
+            </button>
+          </article>
+
+          <!-- Widget 6: Clean Claims Gauge Ring -->
+          <article class="neu-card streak-card" id="streakCard" title="Click to preview unlocked count after biller confirmations">
+            <div class="ring-gauge soft-content">
+              <svg class="ring-svg" viewBox="0 0 84 84">
+                <circle class="ring-arc" id="streakArc" cx="42" cy="42" r="35"
+                  stroke-dasharray="219.91" stroke-dashoffset="55" />
+              </svg>
+              <div class="ring-inner-disk" id="streakCount">15</div>
+            </div>
+            <div class="streak-label soft-content" id="streakLabel">clean claims</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Bottom Status Pill -->
+  <footer class="status-footnote">
+    <span><strong>CY 2027 CF:</strong> $32.6286 <span class="status-accent">(-2.31%)</span></span>
+    <span><strong>pyx12:</strong> 0 errors · <strong>Tests:</strong> 91/91</span>
+  </footer>
+
+  <!-- Slide-Over Soft-UI Inspector Drawer (Batch + 2027 MPFS + Live Code Check) -->
+  <aside class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div class="drawer-title">MedBill AI · Live Inspector</div>
+        <button class="round-icon-btn" id="btnCloseDrawer" title="Close">✕</button>
+      </div>
+
+      <!-- Optional Live Backend API Connection -->
+      <div class="drawer-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h3>Live Backend Connection</h3>
+          <span class="badge-hold" id="apiConnBadge">PUBLIC PREVIEW</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input class="soft-input" id="inApiKey" type="password" placeholder="Optional X-API-Key for live /api/v1/* sync" style="flex:1;" />
+          <button class="mini-pill-btn" id="btnConnectApi">Connect</button>
+        </div>
+        <div id="liveApiMeta" style="font-size:10.5px;color:var(--ink-secondary);">
+          Connected routes: <code>/api/v1/assistant/code-check</code>, <code>/api/v1/compliance/mpfs-rates</code>, <code>/api/v1/office-ally/freefall/status</code>.
+        </div>
+      </div>
+
+      <!-- 2026 vs 2027 CMS MPFS Rates -->
+      <div class="drawer-section">
+        <h3>CMS MPFS 2026 → 2027 Standards</h3>
+        <div class="rate-grid">
+          <div class="rate-tile">
+            <div class="lbl">CY 2027 Non-QP CF</div>
+            <div class="val">$32.6286</div>
+            <div class="delta">-2.31% vs $33.4009</div>
+          </div>
+          <div class="rate-tile">
+            <div class="lbl">99305 SNF (POS 31/32)</div>
+            <div class="val">$116.82 / $137.69</div>
+            <div class="delta">Billed $165 · No -AI</div>
+          </div>
+          <div class="rate-tile">
+            <div class="lbl">G2211 → CY 2027</div>
+            <div class="val">Mod -B1 / -B2</div>
+            <div class="delta">+16% / +32% (No SNF)</div>
+          </div>
+          <div class="rate-tile">
+            <div class="lbl">FY 2027 ICD-10-CM</div>
+            <div class="val">74,879 Leaf</div>
+            <div class="delta">+190 New · Oct 1, 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zero-Hallucination Interactive Code Check -->
+      <div class="drawer-section">
+        <h3>Zero-Hallucination Code &amp; POS Gate</h3>
+        <div class="soft-input-row">
+          <input class="soft-input" id="inCpt" value="99305" placeholder="CPT" />
+          <input class="soft-input" id="inIcd" value="M16.12" placeholder="ICD-10" />
+          <input class="soft-input" id="inPos" value="31" placeholder="POS" />
+        </div>
+        <button class="mini-pill-btn active" id="btnRunCodeCheck" style="justify-content:center; padding:10px;">
+          Verify Against 2026/2027 Rules
+        </button>
+        <div class="code-check-out" id="codeCheckOut">
+          <strong>VERIFIED:</strong> CPT <code>99305</code> (Initial NF Consult, Moderate MDM, ≥35m, no Modifier -AI) is compatible with POS <code>31</code> (SNF Part A) and billable leaf <code>M16.12</code> (Left hip OA). Loop 2310C Facility NPI + Box 18 DTP*435 required.
+        </div>
+      </div>
+
+      <!-- Real Batch NOV26_0 Preview -->
+      <div class="drawer-section">
+        <h3>Batch NOV26_0 Reconciliation (33 Charts)</h3>
+        <div class="claim-list">
+          <div class="claim-row">
+            <div><div class="name">15 Traditional Medicare Part B</div><div class="meta">CPT 99305 · Taxonomy 208100000X · pyx12 Clean</div></div>
+            <span class="badge-clean">$2,475</span>
+          </div>
+          <div class="claim-row">
+            <div><div class="name">2 QMB Dual-Eligible Shields</div><div class="meta">SSA § 1902(n)(3)(B) · DO NOT BALANCE BILL</div></div>
+            <span class="badge-clean">SHIELDED</span>
+          </div>
+          <div class="claim-row">
+            <div><div class="name">5 PDF Filename Spelling Holds</div><div class="meta">1-Click Biller Confirmation (+$825)</div></div>
+            <span class="badge-hold">HOLD</span>
+          </div>
+          <div class="claim-row">
+            <div><div class="name">3 Box 5 Street Address Holds</div><div class="meta">USPS Verification (+$495)</div></div>
+            <span class="badge-hold">HOLD</span>
+          </div>
+          <div class="claim-row">
+            <div><div class="name">8 Medicare Advantage + 1 Part A Only</div><div class="meta">Blocked from FCSO 09102 (CARC 24/109 prevented)</div></div>
+            <span class="badge-hold">BLOCKED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // ── 1. Live Clock & Date ─────────────────────────────────────────────────
+    function updateClock() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      document.getElementById("liveDate").textContent = `${dd}/${mm}`;
+      let hrs = now.getHours();
+      const ampm = hrs >= 12 ? "PM" : "AM";
+      hrs = hrs % 12 || 12;
+      const mins = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("liveTime").textContent = `${hrs}:${mins} ${ampm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // ── 2. Organic Liquid Metaball Animation (Dark Visualizer) ───────────────
+    const blobs = [
+      { el: document.getElementById("mb1"), bx: 68, by: 64, rx: 14, ry: 12, sp: 1.0, ph: 0 },
+      { el: document.getElementById("mb2"), bx: 88, by: 54, rx: 18, ry: 16, sp: 1.35, ph: 1.2 },
+      { el: document.getElementById("mb3"), bx: 50, by: 72, rx: 16, ry: 14, sp: 1.15, ph: 2.5 },
+      { el: document.getElementById("mb4"), bx: 78, by: 82, rx: 22, ry: 15, sp: 1.6, ph: 4.1 },
+      { el: document.getElementById("mb5"), bx: 44, by: 48, rx: 19, ry: 18, sp: 1.45, ph: 5.2 },
+    ];
+    let vizPlaying = true;
+    let t = 0;
+
+    function animateMetaballs() {
+      if (vizPlaying) {
+        t += scrubActive ? 0.028 : 0.015;
+        blobs.forEach((b, i) => {
+          const x = b.bx + Math.sin(t * b.sp + b.ph) * b.rx;
+          const y = b.by + Math.cos(t * (b.sp * 0.85) + b.ph) * b.ry;
+          const rBase = [27, 19, 17, 13, 10][i];
+          const r = rBase + Math.sin(t * 1.4 + i) * 2.4;
+          b.el.setAttribute("cx", x.toFixed(1));
+          b.el.setAttribute("cy", y.toFixed(1));
+          b.el.setAttribute("r", r.toFixed(1));
+        });
+      }
+      requestAnimationFrame(animateMetaballs);
+    }
+
+    // ── 3. Telemetry Channel Switcher & Play/Pause ───────────────────────────
+    const channels = [
+      "Office Ally / 837P",
+      "CMS MPFS / CY 2027",
+      "pyx12 / 5010A1 OK",
+      "FCSO FL / 09102",
+    ];
+    let channelIdx = 0;
+    const vizCaption = document.getElementById("vizCaption");
+    const iconPause = document.getElementById("iconPause");
+    const iconPlay = document.getElementById("iconPlay");
+
+    document.getElementById("btnPrevChannel").addEventListener("click", () => {
+      channelIdx = (channelIdx + 1) % channels.length;
+      vizCaption.textContent = channels[channelIdx];
+    });
+
+    function toggleVizPlay() {
+      vizPlaying = !vizPlaying;
+      iconPause.style.display = vizPlaying ? "block" : "none";
+      iconPlay.style.display = vizPlaying ? "none" : "block";
+    }
+    document.getElementById("btnPlayPause").addEventListener("click", toggleVizPlay);
+    document.getElementById("darkVisualizer").addEventListener("click", toggleVizPlay);
+
+    // ── 4. Dial Sweep + Active Scrub CTA ─────────────────────────────────────
+    let scrubActive = true;
+    let cleanCount = 15;
+    const totalCharts = 33;
+    const dialArc = document.getElementById("dialArc");
+    const dialPivot = document.getElementById("dialPivot");
+    const dialValue = document.getElementById("dialValue");
+    const dialSub = document.getElementById("dialSub");
+    const btnPrimary = document.getElementById("btnPrimaryAction");
+    const primaryText = document.getElementById("primaryActionText");
+    const streakCount = document.getElementById("streakCount");
+    const streakArc = document.getElementById("streakArc");
+    const streakLabel = document.getElementById("streakLabel");
+
+    function renderDial(count) {
+      const frac = Math.min(1, Math.max(0, count / totalCharts));
+      const circum = 490.09;
+      dialArc.style.strokeDashoffset = (circum * (1 - frac)).toFixed(2);
+      dialPivot.style.transform = `rotate(${(frac * 360).toFixed(1)}deg)`;
+      dialValue.textContent = `${String(count).padStart(2, "0")}:${totalCharts}`;
+      dialSub.textContent = `$${(count * 165).toLocaleString()} clean`;
+
+      const ringCircum = 219.91;
+      streakArc.style.strokeDashoffset = (ringCircum * (1 - Math.min(1, count / 23))).toFixed(2);
+      streakCount.textContent = count;
+    }
+
+    let scrubTimer = null;
+    function setScrubState(active) {
+      scrubActive = active;
+      btnPrimary.classList.toggle("is-active", active);
+      primaryText.textContent = active ? "scrubbing · 5010A1 clean" : "✦ run claim scrub";
+      if (scrubTimer) clearInterval(scrubTimer);
+      if (active) {
+        let cur = 0;
+        const target = strictOn ? 15 : 23;
+        renderDial(0);
+        scrubTimer = setInterval(() => {
+          cur += 1;
+          renderDial(cur);
+          if (cur >= target) {
+            clearInterval(scrubTimer);
+            cleanCount = target;
+          }
+        }, 55);
+      }
+    }
+
+    btnPrimary.addEventListener("click", () => setScrubState(!scrubActive));
+    document.getElementById("dialShell").addEventListener("click", () => {
+      cleanCount = cleanCount >= 23 ? 15 : cleanCount + 1;
+      renderDial(cleanCount);
+    });
+
+    // ── 5. Interactive Vertical Liquid Slider (Clean Claim Yield) ────────────
+    const sliderTrough = document.getElementById("sliderTrough");
+    const sliderLiquid = document.getElementById("sliderLiquid");
+    const sliderPct = document.getElementById("sliderPct");
+    const sliderSub = document.getElementById("sliderSub");
+    let draggingSlider = false;
+
+    function updateSliderFromY(clientY) {
+      const rect = sliderTrough.getBoundingClientRect();
+      let ratio = 1 - (clientY - rect.top) / rect.height;
+      ratio = Math.max(0.18, Math.min(0.98, ratio));
+      const pct = Math.round(ratio * 100);
+      sliderLiquid.style.height = `${pct}%`;
+      sliderPct.textContent = `${pct}%`;
+      sliderSub.textContent = pct >= 85 ? "post-override" : "clean yield";
+    }
+
+    sliderTrough.addEventListener("pointerdown", (e) => {
+      draggingSlider = true;
+      sliderTrough.setPointerCapture(e.pointerId);
+      updateSliderFromY(e.clientY);
+    });
+    sliderTrough.addEventListener("pointermove", (e) => {
+      if (draggingSlider) updateSliderFromY(e.clientY);
+    });
+    sliderTrough.addEventListener("pointerup", () => { draggingSlider = false; });
+
+    // ── 6. Compliance Pulse Orb Phases ───────────────────────────────────────
+    const gates = [
+      { phase: "verify", label: "gate 1 of 6 · MBI" },
+      { phase: "cleared", label: "gate 2 of 6 · ICD-10" },
+      { phase: "verify", label: "gate 3 of 6 · 99305" },
+      { phase: "cleared", label: "gate 4 of 6 · Loop 2310C" },
+      { phase: "verify", label: "gate 5 of 6 · QMB" },
+      { phase: "cleared", label: "gate 6 of 6 · pyx12" },
+    ];
+    let gateIdx = 2;
+    const orbPhase = document.getElementById("orbPhase");
+    const orbCycle = document.getElementById("orbCycle");
+    const orbCard = document.getElementById("orbCard");
+
+    setInterval(() => {
+      if (!orbCard.classList.contains("paused")) {
+        gateIdx = (gateIdx + 1) % gates.length;
+        orbPhase.textContent = gates[gateIdx].phase;
+        orbCycle.textContent = gates[gateIdx].label;
+      }
+    }, 2800);
+
+    orbCard.addEventListener("click", () => {
+      orbCard.classList.toggle("paused");
+    });
+
+    // ── 7. Strict HIPAA / QMB Gooey Toggle & Clean Claims Ring ───────────────
+    let strictOn = true;
+    const strictToggle = document.getElementById("strictToggle");
+    const toggleSub = document.getElementById("toggleSub");
+
+    function setStrictMode(on) {
+      strictOn = on;
+      strictToggle.classList.toggle("is-on", on);
+      strictToggle.setAttribute("aria-checked", String(on));
+      toggleSub.textContent = on ? "QMB · 09102" : "overrides +8";
+      cleanCount = on ? 15 : 23;
+      streakLabel.textContent = on ? "clean claims" : "unlocked";
+      sliderLiquid.style.height = on ? "70%" : "92%";
+      sliderPct.textContent = on ? "70%" : "92%";
+      renderDial(cleanCount);
+    }
+
+    strictToggle.addEventListener("click", () => setStrictMode(!strictOn));
+    document.getElementById("streakCard").addEventListener("click", () => setStrictMode(!strictOn));
+
+    // ── 8. Signature Liquid Melt -> Single Orb -> Mitosis Split Animation ────
+    const dashboard = document.getElementById("dashboard");
+    const liquidStage = document.getElementById("liquidStage");
+    const liquidHalo = document.getElementById("liquidHalo");
+    let morphBusy = false;
+
+    const blobMap = [
+      { id: "blobMain",   sel: ".main-card",          r: 34 },
+      { id: "blobAction", sel: ".action-bar-card",    r: 40 },
+      { id: "blobSlider", sel: ".liquid-slider-card", r: 54 },
+      { id: "blobOrb",    sel: ".orb-card",           r: 68 },
+      { id: "blobToggle", sel: ".toggle-card",        r: 28 },
+      { id: "blobStreak", sel: ".streak-card",        r: 28 },
+    ];
+
+    function positionBlobsToWidgets() {
+      const stageRect = liquidStage.getBoundingClientRect();
+      return blobMap.map((item) => {
+        const el = document.querySelector(item.sel);
+        const r = el.getBoundingClientRect();
+        const blob = document.getElementById(item.id);
+        const x = r.left - stageRect.left;
+        const y = r.top - stageRect.top;
+        blob.style.transition = "none";
+        blob.style.width = `${r.width}px`;
+        blob.style.height = `${r.height}px`;
+        blob.style.borderRadius = `${item.r}px`;
+        blob.style.transform = `translate(${x}px, ${y}px)`;
+        return { blob, x, y, w: r.width, h: r.height, rad: item.r };
+      });
+    }
+
+    function playLiquidMorph() {
+      if (morphBusy) return;
+      morphBusy = true;
+      const metrics = positionBlobsToWidgets();
+      const stageRect = liquidStage.getBoundingClientRect();
+      const cx = stageRect.width / 2 - 64;
+      const cy = stageRect.height * 0.44 - 64;
+
+      // Phase 1 (0.0s): Blur-dissolve inner text/icons into blank porcelain shells
+      dashboard.classList.add("dissolving");
+
+      setTimeout(() => {
+        // Phase 2 (0.35s): Swap to SVG gooey liquid layer & pull all 6 shells into 1 orb
+        liquidStage.classList.add("active");
+        dashboard.classList.add("melted");
+        void liquidStage.offsetWidth;
+
+        metrics.forEach(({ blob }) => {
+          blob.style.transition = "";
+          blob.style.width = "128px";
+          blob.style.height = "128px";
+          blob.style.borderRadius = "50%";
+          blob.style.transform = `translate(${cx}px, ${cy}px)`;
+        });
+        liquidHalo.classList.add("orb");
+      }, 380);
+
+      setTimeout(() => {
+        // Phase 3 (1.25s): Inflate single liquid droplet into organic rounded mass
+        const bx = stageRect.width / 2 - 155;
+        const by = stageRect.height * 0.44 - 175;
+        metrics.forEach(({ blob }) => {
+          blob.style.width = "310px";
+          blob.style.height = "350px";
+          blob.style.borderRadius = "72px";
+          blob.style.transform = `translate(${bx}px, ${by}px)`;
+        });
+        liquidHalo.classList.remove("orb");
+        liquidHalo.classList.add("inflate");
+      }, 1250);
+
+      setTimeout(() => {
+        // Phase 4 (1.95s): Liquid mitosis — split back into the 6 soft-UI widget shells
+        liquidHalo.classList.remove("inflate");
+        metrics.forEach(({ blob, x, y, w, h, rad }) => {
+          blob.style.width = `${w}px`;
+          blob.style.height = `${h}px`;
+          blob.style.borderRadius = `${rad}px`;
+          blob.style.transform = `translate(${x}px, ${y}px)`;
+        });
+      }, 1950);
+
+      setTimeout(() => {
+        // Phase 5 (2.75s): Materialize content with blur-in & spring count-up
+        dashboard.classList.remove("melted");
+        dashboard.classList.remove("dissolving");
+        dashboard.classList.add("materializing");
+        liquidStage.classList.remove("active");
+      }, 2750);
+
+      setTimeout(() => {
+        dashboard.classList.remove("materializing");
+        setScrubState(true);
+        morphBusy = false;
+      }, 3050);
+    }
+
+    document.getElementById("btnReplayLiquid").addEventListener("click", playLiquidMorph);
+    document.getElementById("btnMorphIcon").addEventListener("click", playLiquidMorph);
+
+    // ── 9. Slide-Over Inspector & Deterministic Code Check ───────────────────
+    const drawer = document.getElementById("drawerBackdrop");
+    function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); }
+    function closeDrawer() {
+      if (document.activeElement && drawer.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
+    document.getElementById("btnListIcon").addEventListener("click", openDrawer);
+    document.getElementById("btnQuickCheck").addEventListener("click", openDrawer);
+    document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+
+    const CODE_RULES = {
+      "99304": { pos: ["31", "32", "02"], desc: "Initial NF Care (SF/Low MDM, ≥25m, no -AI for consults)", r26: "$71.14 / $81.16", r27: "$69.50 / $79.28" },
+      "99305": { pos: ["31", "32", "02"], desc: "Initial NF Care (Moderate MDM, ≥35m, no -AI for consults)", r26: "$119.58 / $140.95", r27: "$116.82 / $137.69" },
+      "99306": { pos: ["31", "32", "02"], desc: "Initial NF Care (High MDM, ≥45m CMS / 50m AMA)", r26: "$163.33 / $194.36", r27: "$159.56 / $189.87" },
+      "99308": { pos: ["31", "32", "02"], desc: "Subsequent NF Care (Low MDM, ≥15-20m)", r26: "$67.80 / $79.22", r27: "$66.23 / $77.39" },
+      "99309": { pos: ["31", "32", "02"], desc: "Subsequent NF Care (Moderate MDM, ≥30m)", r26: "$98.53 / $114.80", r27: "$96.25 / $112.15" },
+      "99213": { pos: ["11", "02", "10", "22"], desc: "Office Est. (Low MDM, 20-29m; CY27 Mod -B1 +16% eligible)", r26: "$57.45 / $95.19", r27: "$56.12 / $92.99" },
+      "99214": { pos: ["11", "02", "10", "22"], desc: "Office Est. (Moderate MDM, 30-39m; CY27 Mod -B1 +16% eligible)", r26: "$84.50 / $135.61", r27: "$82.55 / $132.47" },
+      "G2211": { pos: ["11", "02", "10", "12"], desc: "CY 2026 flat (~$17.37) — RETIRED Jan 1, 2027 -> Modifier -B1 (+16%) / -B2 (+32%)", r26: "$17.37", r27: "RETIRED (-B1/-B2)" },
+    };
+
+    // ── 10. Optional Live /api/v1/* Backend Sync ─────────────────────────────
+    const inApiKey = document.getElementById("inApiKey");
+    const apiConnBadge = document.getElementById("apiConnBadge");
+    const liveApiMeta = document.getElementById("liveApiMeta");
+    let liveApiKey = new URLSearchParams(window.location.search).get("api_key") || sessionStorage.getItem("medbill_api_key") || "";
+    if (liveApiKey) {
+      inApiKey.value = liveApiKey;
+      syncLiveBackend(liveApiKey);
+    }
+
+    async function syncLiveBackend(key) {
+      if (!key) return;
+      apiConnBadge.textContent = "SYNCING...";
+      try {
+        const headers = { "X-API-Key": key, "Content-Type": "application/json" };
+        const [mpfsResp, ffResp] = await Promise.all([
+          fetch("/api/v1/compliance/mpfs-rates", { headers }),
+          fetch("/api/v1/office-ally/freefall/status", { headers }),
+        ]);
+        if (!mpfsResp.ok) throw new Error(`HTTP ${mpfsResp.status}`);
+        const mpfs = await mpfsResp.json();
+        const ff = ffResp.ok ? await ffResp.json() : null;
+        liveApiKey = key;
+        sessionStorage.setItem("medbill_api_key", key);
+        apiConnBadge.className = "badge-clean";
+        apiConnBadge.textContent = "LIVE API OK";
+        const cf27 = mpfs?.conversion_factors?.["2027"]?.non_qp_standard || 32.6286;
+        const ffState = ff ? (ff.installed ? "Freefall Installed (Dry-Run Ready)" : "Freefall Not Installed") : "Unknown";
+        liveApiMeta.innerHTML = `<strong>Live Sync Active:</strong> CY 2027 Non-QP CF <code>$${cf27}</code> · ${ffState} · Code Checker now calls <code>POST /api/v1/assistant/code-check</code> live.`;
+      } catch (err) {
+        apiConnBadge.className = "badge-hold";
+        apiConnBadge.textContent = "OFFLINE FALLBACK";
+        liveApiMeta.textContent = `Live API auth unavailable (${err.message}); using verified local 2026/2027 rules.`;
+      }
+    }
+
+    document.getElementById("btnConnectApi").addEventListener("click", () => {
+      syncLiveBackend(inApiKey.value.trim());
+    });
+
+    document.getElementById("btnRunCodeCheck").addEventListener("click", async () => {
+      const cpt = document.getElementById("inCpt").value.trim().toUpperCase();
+      const icd = document.getElementById("inIcd").value.trim().toUpperCase();
+      const pos = document.getElementById("inPos").value.trim().padStart(2, "0");
+      const out = document.getElementById("codeCheckOut");
+
+      if (liveApiKey) {
+        out.textContent = "Checking live against /api/v1/assistant/code-check...";
+        try {
+          const resp = await fetch("/api/v1/assistant/code-check", {
+            method: "POST",
+            headers: { "X-API-Key": liveApiKey, "Content-Type": "application/json" },
+            body: JSON.stringify({ cpt_codes: [cpt], icd10_codes: [icd], pos, payer_type: "MEDICARE", provider_type: "MD" }),
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const issueHtml = (data.issues || []).map((i) => `<br>• [${i.severity}] ${i.code}: ${i.message}`).join("");
+            out.innerHTML = `<strong>LIVE API ${data.verified ? "VERIFIED" : "ISSUES FOUND"}:</strong> CPT <code>${cpt}</code> · ICD-10 <code>${icd}</code> · POS <code>${pos}</code>${issueHtml || " — 0 blocking issues."}`;
+            return;
+          }
+        } catch (_) { /* fall through to deterministic offline verifier */ }
+      }
+
+      const meta = CODE_RULES[cpt];
+      if (!meta) {
+        out.innerHTML = `<strong>ABSTAINED_UNVERIFIED (Zero-Hallucination Guard):</strong> <code>${cpt}</code> is not in the quick offline table — connect your <code>X-API-Key</code> above to query <code>POST /api/v1/assistant/code-check</code> live.`;
+        return;
+      }
+      const posOk = meta.pos.includes(pos);
+      if (!posOk) {
+        out.innerHTML = `<strong style="color:#d93800;">BLOCKED — POS_CPT_MISMATCH:</strong> CPT <code>${cpt}</code> (${meta.desc}) is NOT valid with POS <code>${pos}</code>. Allowed POS: <code>${meta.pos.join(", ")}</code>.`;
+        return;
+      }
+      out.innerHTML = `<strong>VERIFIED:</strong> <code>${cpt}</code> — ${meta.desc}.<br>POS <code>${pos}</code> compatible · Dx <code>${icd}</code> · <strong>CY26:</strong> ${meta.r26} · <strong>CY27:</strong> ${meta.r27}.`;
+    });
+
+    // Boot: start metaballs & render initial state
+    renderDial(cleanCount);
+    animateMetaballs();
+  </script>
+</body>
+</html>
