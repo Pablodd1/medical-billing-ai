@@ -29,6 +29,12 @@ try:
 except ImportError:
     pass
 
+# When explicitly running in local/web-portal simulation mode, prevent per-request
+# live SFTP auth attempts against ftp10.officeally.com using web-portal credentials.
+if os.getenv("OA_ALLOW_SIMULATION", "").lower() in ("1", "true", "yes"):
+    os.environ.pop("OA_SFTP_USERNAME", None)
+    os.environ.pop("OA_SFTP_PASSWORD", None)
+
 from models.encounter import DocumentSourceType
 from pipeline import AutonomousMedicalBillingPipeline
 from compliance.knowledge_base import MedicalCodingAssistant
